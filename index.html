@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Matrix — Executable Releases</title>
+  <style>
+    :root {
+      --paper: #f4efe6;
+      --paper-card: #fcfaf5;
+      --ink: #111111;
+      --ink-soft: #4a4843;
+      --line: #111111;
+
+      --modern-primary: #1d4ed8;
+      --modern-secondary: #a3e635;
+      --legacy-primary: #dc2626;
+      --legacy-secondary: #f59e0b;
+
+      --shadow-hard: 6px 6px 0 var(--ink);
+      --shadow-sm: 3px 3px 0 var(--ink);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      min-height: 100vh;
+      padding: 2.5rem 1.25rem 4rem;
+      background-image:
+        linear-gradient(to right, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 17, 17, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Top Masthead */
+    .masthead {
+      border: 2px solid var(--line);
+      background: var(--paper-card);
+      box-shadow: var(--shadow-hard);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.5rem;
+      align-items: end;
+    }
+
+    .eyebrow {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      display: inline-block;
+      background: var(--modern-secondary);
+      border: 1.5px solid var(--line);
+      padding: 0.25rem 0.6rem;
+      margin-bottom: 0.85rem;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      margin-top: 0.9rem;
+      color: var(--ink-soft);
+      font-size: 1rem;
+      max-width: 56ch;
+      line-height: 1.5;
+    }
+
+    .spec-stamp {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.8rem;
+      text-align: right;
+      border-left: 2px solid var(--line);
+      padding-left: 1.25rem;
+      line-height: 1.6;
+    }
+
+    /* Pure-CSS Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-bar input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .filter-label {
+      cursor: pointer;
+      user-select: none;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.65rem 1.1rem;
+      background: var(--paper-card);
+      border: 2px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+    }
+
+    .filter-label:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    #filter-all:checked ~ .filter-bar label[for="filter-all"],
+    #filter-modern:checked ~ .filter-bar label[for="filter-modern"],
+    #filter-legacy:checked ~ .filter-bar label[for="filter-legacy"] {
+      background: var(--ink);
+      color: var(--paper);
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    /* 4-Column / Asymmetric Grid */
+    .matrix {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.75rem;
+    }
+
+    @media (max-width: 780px) {
+      .masthead {
+        grid-template-columns: 1fr;
+      }
+      .spec-stamp {
+        text-align: left;
+        border-left: none;
+        border-top: 2px solid var(--line);
+        padding-left: 0;
+        padding-top: 1rem;
+      }
+      .matrix {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Pure CSS Filtering via :checked + sibling combinators */
+    #filter-modern:checked ~ .matrix .build-card[data-era="legacy"] {
+      display: none;
+    }
+
+    #filter-legacy:checked ~ .matrix .build-card[data-era="modern"] {
+      display: none;
+    }
+
+    /* Individual Build Cards */
+    .build-card {
+      position: relative;
+      background: var(--paper-card);
+      border: 2px solid var(--line);
+      box-shadow: var(--shadow-hard);
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .build-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 9px 9px 0 var(--ink);
+    }
+
+    /* Top Stripe Accent per Era */
+    .build-card[data-era="modern"] {
+      border-top: 8px solid var(--modern-primary);
+    }
+
+    .build-card[data-era="legacy"] {
+      border-top: 8px solid var(--legacy-primary);
+    }
+
+    .card-meta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .tag-era {
+      padding: 0.2rem 0.55rem;
+      border: 1.5px solid var(--line);
+    }
+
+    .build-card[data-era="modern"] .tag-era {
+      background: var(--modern-secondary);
+      color: var(--ink);
+    }
+
+    .build-card[data-era="legacy"] .tag-era {
+      background: var(--legacy-secondary);
+      color: var(--ink);
+    }
+
+    .tag-mode {
+      color: var(--ink-soft);
+      letter-spacing: 0.08em;
+    }
+
+    .build-card h2 {
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.6rem;
+    }
+
+    .build-card p {
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      margin-bottom: 1.35rem;
+    }
+
+    /* Technical Specs Table-like Strip */
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1.5px solid var(--line);
+      border-bottom: 1.5px solid var(--line);
+      margin-bottom: 1.4rem;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.78rem;
+    }
+
+    .specs div {
+      padding: 0.55rem 0.4rem;
+    }
+
+    .specs div:nth-child(odd) {
+      border-right: 1.5px solid var(--line);
+    }
+
+    .specs span {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .specs strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Tactile Mechanical Button */
+    .dl-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-decoration: none;
+      font-family: "Courier New", Courier, monospace;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.9rem 1.1rem;
+      border: 2px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .dl-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: none;
+    }
+
+    .btn-modern-std {
+      background: var(--modern-primary);
+      color: #ffffff;
+    }
+
+    .btn-modern-port {
+      background: var(--modern-secondary);
+      color: var(--ink);
+    }
+
+    .btn-legacy-std {
+      background: var(--legacy-primary);
+      color: #ffffff;
+    }
+
+    .btn-legacy-port {
+      background: var(--legacy-secondary);
+      color: var(--ink);
+    }
+
+    .dl-btn::after {
+      content: "-> .EXE";
+      font-size: 0.8rem;
+    }
+
+    .foot-note {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 2px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div>
+        <span class="eyebrow">Binary Distribution Index</span>
+        <h1>Project Builds</h1>
+        <p class="subtitle">
+          Four dedicated executable targets: full installers and zero-footprint portable binaries for modern systems alongside lightweight builds for older hardware.
+        </p>
+      </div>
+      <div class="spec-stamp">
+        <div>FORMAT: WIN32 / WIN64 PE</div>
+        <div>STYLESHEET: PURE CSS3</div>
+        <div>SCRIPTS: NONE</div>
+      </div>
+    </header>
+
+    <!-- Hidden Radio Inputs for Pure CSS Filtering -->
+    <input type="radio" name="era-filter" id="filter-all" checked />
+    <input type="radio" name="era-filter" id="filter-modern" />
+    <input type="radio" name="era-filter" id="filter-legacy" />
+
+    <nav class="filter-bar" aria-label="Filter builds by target era">
+      <label for="filter-all" class="filter-label">All Builds (04)</label>
+      <label for="filter-modern" class="filter-label">Modern PCs (02)</label>
+      <label for="filter-legacy" class="filter-label">Legacy Edition (02)</label>
+    </nav>
+
+    <main class="matrix">
+      <!-- 1. Modern Standard -->
+      <article class="build-card" data-era="modern">
+        <div>
+          <div class="card-meta-top">
+            <span class="tag-era">Modern PC</span>
+            <span class="tag-mode">Standard Setup</span>
+          </div>
+          <h2>Modern Standard</h2>
+          <p>
+            Complete installer package with standard system integration, start menu entry, and clean uninstaller support.
+          </p>
+          <div class="specs">
+            <div><span>Target</span><strong>Windows 10 / 11</strong></div>
+            <div><span>Binary</span><strong>App-Modern-Setup.exe</strong></div>
+          </div>
+        </div>
+        <a href="builds/App-Modern-Setup.exe" class="dl-btn btn-modern-std" download>
+          Download Standard
+        </a>
+      </article>
+
+      <!-- 2. Modern Portable -->
+      <article class="build-card" data-era="modern">
+        <div>
+          <div class="card-meta-top">
+            <span class="tag-era">Modern PC</span>
+            <span class="tag-mode">Portable</span>
+          </div>
+          <h2>Modern Portable</h2>
+          <p>
+            Standalone executable that runs directly from any folder or external drive without writing installation records.
+          </p>
+          <div class="specs">
+            <div><span>Target</span><strong>Windows 10 / 11</strong></div>
+            <div><span>Binary</span><strong>App-Modern-Portable.exe</strong></div>
+          </div>
+        </div>
+        <a href="builds/App-Modern-Portable.exe" class="dl-btn btn-modern-port" download>
+          Download Portable
+        </a>
+      </article>
+
+      <!-- 3. Legacy Standard -->
+      <article class="build-card" data-era="legacy">
+        <div>
+          <div class="card-meta-top">
+            <span class="tag-era">Legacy Edition</span>
+            <span class="tag-mode">Standard Setup</span>
+          </div>
+          <h2>Legacy Standard</h2>
+          <p>
+            Trimmed installer tuned for older operating systems, modest memory footprints, and legacy runtime environments.
+          </p>
+          <div class="specs">
+            <div><span>Target</span><strong>Legacy Windows</strong></div>
+            <div><span>Binary</span><strong>App-Legacy-Setup.exe</strong></div>
+          </div>
+        </div>
+        <a href="builds/App-Legacy-Setup.exe" class="dl-btn btn-legacy-std" download>
+          Download Legacy Setup
+        </a>
+      </article>
+
+      <!-- 4. Legacy Portable -->
+      <article class="build-card" data-era="legacy">
+        <div>
+          <div class="card-meta-top">
+            <span class="tag-era">Legacy Edition</span>
+            <span class="tag-mode">Portable</span>
+          </div>
+          <h2>Legacy Portable</h2>
+          <p>
+            Self-contained single-file executable built for fast launch and zero overhead on older machines.
+          </p>
+          <div class="specs">
+            <div><span>Target</span><strong>Legacy Windows</strong></div>
+            <div><span>Binary</span><strong>App-Legacy-Portable.exe</strong></div>
+          </div>
+        </div>
+        <a href="builds/App-Legacy-Portable.exe" class="dl-btn btn-legacy-port" download>
+          Download Legacy Portable
+        </a>
+      </article>
+    </main>
+
+    <footer class="foot-note">
+      <span>RELEASE INDEX // NO TRACKERS // NO EXTERNAL FRAMEWORKS</span>
+      <span>REPLACE href="builds/*.exe" WITH ACTUAL FILE PATHS</span>
+    </footer>
+  </div>
+</body>
+</html>
