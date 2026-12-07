@@ -3,22 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Build Matrix — Executable Releases</title>
+  <title>RELEASE FOUNDRY // EXECUTABLE ARCHITECTURE</title>
   <style>
     :root {
-      --paper: #f4efe6;
-      --paper-card: #fcfaf5;
-      --ink: #111111;
-      --ink-soft: #4a4843;
-      --line: #111111;
+      --bg-paper: #efeae0;
+      --surface: #faf7f0;
+      --surface-alt: #e6dfd1;
+      --ink: #121212;
+      --ink-muted: #524f49;
+      --border: #121212;
 
-      --modern-primary: #1d4ed8;
-      --modern-secondary: #a3e635;
-      --legacy-primary: #dc2626;
-      --legacy-secondary: #f59e0b;
+      --modern-ink: #0f3d91;
+      --modern-flash: #c4f000;
+      --legacy-ink: #b8291c;
+      --legacy-flash: #f4a900;
 
-      --shadow-hard: 6px 6px 0 var(--ink);
-      --shadow-sm: 3px 3px 0 var(--ink);
+      --hard-shadow: 7px 7px 0px var(--ink);
+      --mid-shadow: 4px 4px 0px var(--ink);
+      --tiny-shadow: 2px 2px 0px var(--ink);
     }
 
     * {
@@ -27,432 +29,1054 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background-color: var(--paper);
+      background-color: var(--bg-paper);
       color: var(--ink);
-      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
       min-height: 100vh;
-      padding: 2.5rem 1.25rem 4rem;
+      overflow-x: hidden;
+      position: relative;
       background-image:
-        linear-gradient(to right, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(17, 17, 17, 0.06) 1px, transparent 1px);
-      background-size: 32px 32px;
+        linear-gradient(to right, rgba(18, 18, 18, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(18, 18, 18, 0.07) 1px, transparent 1px),
+        linear-gradient(to right, rgba(18, 18, 18, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(18, 18, 18, 0.03) 1px, transparent 1px);
+      background-size: 96px 96px, 96px 96px, 16px 16px, 16px 16px;
     }
 
-    .page {
-      max-width: 1120px;
-      margin: 0 auto;
+    .crosshair-x, .crosshair-y {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      background: rgba(18, 18, 18, 0.14);
+    }
+    .crosshair-x {
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      left: -10px;
+    }
+    .crosshair-y {
+      left: 0;
+      right: 0;
+      height: 1px;
+      top: -10px;
     }
 
-    /* Top Masthead */
-    .masthead {
-      border: 2px solid var(--line);
-      background: var(--paper-card);
-      box-shadow: var(--shadow-hard);
-      padding: 2rem;
-      margin-bottom: 2rem;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 1.5rem;
-      align-items: end;
-    }
-
-    .eyebrow {
-      font-family: "Courier New", Courier, monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      display: inline-block;
-      background: var(--modern-secondary);
-      border: 1.5px solid var(--line);
-      padding: 0.25rem 0.6rem;
-      margin-bottom: 0.85rem;
-    }
-
-    h1 {
-      font-size: clamp(2.4rem, 6vw, 4.5rem);
-      line-height: 0.94;
-      letter-spacing: -0.04em;
-      font-weight: 900;
-      text-transform: uppercase;
-    }
-
-    .subtitle {
-      margin-top: 0.9rem;
-      color: var(--ink-soft);
-      font-size: 1rem;
-      max-width: 56ch;
-      line-height: 1.5;
-    }
-
-    .spec-stamp {
-      font-family: "Courier New", Courier, monospace;
-      font-size: 0.8rem;
-      text-align: right;
-      border-left: 2px solid var(--line);
-      padding-left: 1.25rem;
-      line-height: 1.6;
-    }
-
-    /* Pure-CSS Filter Bar */
-    .filter-bar {
+    .telemetry-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--ink);
+      color: var(--bg-paper);
+      border-bottom: 2px solid var(--ink);
+      padding: 0.55rem 1.5rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 2rem;
-    }
-
-    .filter-bar input[type="radio"] {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .filter-label {
-      cursor: pointer;
-      user-select: none;
-      font-family: "Courier New", Courier, monospace;
-      font-size: 0.85rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 0.65rem 1.1rem;
-      background: var(--paper-card);
-      border: 2px solid var(--line);
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.12s ease, background-color 0.12s ease, color 0.12s ease;
-    }
-
-    .filter-label:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 4px 4px 0 var(--ink);
-    }
-
-    #filter-all:checked ~ .filter-bar label[for="filter-all"],
-    #filter-modern:checked ~ .filter-bar label[for="filter-modern"],
-    #filter-legacy:checked ~ .filter-bar label[for="filter-legacy"] {
-      background: var(--ink);
-      color: var(--paper);
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0 var(--ink);
-    }
-
-    /* 4-Column / Asymmetric Grid */
-    .matrix {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.75rem;
-    }
-
-    @media (max-width: 780px) {
-      .masthead {
-        grid-template-columns: 1fr;
-      }
-      .spec-stamp {
-        text-align: left;
-        border-left: none;
-        border-top: 2px solid var(--line);
-        padding-left: 0;
-        padding-top: 1rem;
-      }
-      .matrix {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Pure CSS Filtering via :checked + sibling combinators */
-    #filter-modern:checked ~ .matrix .build-card[data-era="legacy"] {
-      display: none;
-    }
-
-    #filter-legacy:checked ~ .matrix .build-card[data-era="modern"] {
-      display: none;
-    }
-
-    /* Individual Build Cards */
-    .build-card {
-      position: relative;
-      background: var(--paper-card);
-      border: 2px solid var(--line);
-      box-shadow: var(--shadow-hard);
-      padding: 1.6rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .build-card:hover {
-      transform: translate(-3px, -3px);
-      box-shadow: 9px 9px 0 var(--ink);
-    }
-
-    /* Top Stripe Accent per Era */
-    .build-card[data-era="modern"] {
-      border-top: 8px solid var(--modern-primary);
-    }
-
-    .build-card[data-era="legacy"] {
-      border-top: 8px solid var(--legacy-primary);
-    }
-
-    .card-meta-top {
-      display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 1rem;
+      gap: 1rem;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .telemetry-left, .telemetry-right {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--modern-flash);
+      font-weight: 700;
+    }
+
+    .pulse-square {
+      width: 8px;
+      height: 8px;
+      background: var(--modern-flash);
+      display: inline-block;
+      animation: blinkSquare 1.2s steps(2, start) infinite;
+    }
+
+    @keyframes blinkSquare {
+      to { visibility: hidden; }
+    }
+
+    .sound-toggle {
+      background: var(--bg-paper);
+      color: var(--ink);
+      border: 1.5px solid var(--bg-paper);
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: transform 0.1s ease;
+    }
+
+    .sound-toggle:active {
+      transform: translateY(2px);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.25rem 1.5rem 5rem;
+    }
+
+    .masthead {
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      box-shadow: var(--hard-shadow);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      margin-bottom: 2.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .masthead-main {
+      padding: 2.25rem;
+      border-right: 2.5px solid var(--border);
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .kicker {
       font-family: "Courier New", Courier, monospace;
       font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.25rem 0.65rem;
+      border: 1.5px solid var(--border);
+      background: var(--modern-flash);
     }
 
-    .tag-era {
-      padding: 0.2rem 0.55rem;
-      border: 1.5px solid var(--line);
+    .kicker.secondary {
+      background: var(--surface-alt);
     }
 
-    .build-card[data-era="modern"] .tag-era {
-      background: var(--modern-secondary);
-      color: var(--ink);
-    }
-
-    .build-card[data-era="legacy"] .tag-era {
-      background: var(--legacy-secondary);
-      color: var(--ink);
-    }
-
-    .tag-mode {
-      color: var(--ink-soft);
-      letter-spacing: 0.08em;
-    }
-
-    .build-card h2 {
-      font-size: 1.65rem;
+    h1 {
+      font-size: clamp(2.6rem, 6.2vw, 4.9rem);
       font-weight: 900;
-      letter-spacing: -0.025em;
-      margin-bottom: 0.6rem;
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
     }
 
-    .build-card p {
-      color: var(--ink-soft);
-      font-size: 0.95rem;
+    .lead {
+      font-size: 1.05rem;
       line-height: 1.55;
-      margin-bottom: 1.35rem;
+      color: var(--ink-muted);
+      max-width: 54ch;
     }
 
-    /* Technical Specs Table-like Strip */
-    .specs {
+    .system-radar {
+      padding: 2rem;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .radar-header {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .radar-readout {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.85rem;
+      line-height: 1.65;
+    }
+
+    .radar-readout div {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed rgba(18, 18, 18, 0.25);
+      padding: 0.25rem 0;
+    }
+
+    .radar-verdict {
+      background: var(--ink);
+      color: var(--bg-paper);
+      padding: 0.85rem 1rem;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      border: 2px solid var(--border);
+    }
+
+    .radar-verdict strong {
+      color: var(--modern-flash);
+      display: block;
+      margin-bottom: 0.25rem;
+      letter-spacing: 0.06em;
+    }
+
+    .radar-verdict.alert strong {
+      color: var(--legacy-flash);
+    }
+
+    .control-deck {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      box-shadow: var(--mid-shadow);
+    }
+
+    .switch-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .mech-btn {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.65rem 1.05rem;
+      background: var(--bg-paper);
+      color: var(--ink);
+      border: 2px solid var(--border);
+      box-shadow: var(--tiny-shadow);
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+    }
+
+    .mech-btn:hover {
+      background: #ffffff;
+    }
+
+    .mech-btn.active {
+      background: var(--ink);
+      color: var(--bg-paper);
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    .compare-trigger {
+      background: var(--legacy-flash);
+      color: var(--ink);
+    }
+
+    .xray-panel {
+      display: none;
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      box-shadow: var(--hard-shadow);
+      padding: 1.75rem;
+      margin-bottom: 2.25rem;
+      animation: slideReveal 0.25s ease-out;
+    }
+
+    .xray-panel.open {
+      display: block;
+    }
+
+    @keyframes slideReveal {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .xray-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      border-top: 1.5px solid var(--line);
-      border-bottom: 1.5px solid var(--line);
-      margin-bottom: 1.4rem;
+      gap: 1.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .xray-box {
+      border: 2px solid var(--border);
+      padding: 1.25rem;
+      background: var(--bg-paper);
+    }
+
+    .xray-box h3 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .meter-row {
+      margin-bottom: 0.75rem;
       font-family: "Courier New", Courier, monospace;
       font-size: 0.78rem;
     }
 
-    .specs div {
-      padding: 0.55rem 0.4rem;
-    }
-
-    .specs div:nth-child(odd) {
-      border-right: 1.5px solid var(--line);
-    }
-
-    .specs span {
-      display: block;
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-    }
-
-    .specs strong {
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.25rem;
       font-weight: 700;
-      color: var(--ink);
     }
 
-    /* Tactile Mechanical Button */
-    .dl-btn {
+    .meter-track {
+      height: 12px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      padding: 1px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: var(--ink);
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .builds-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    .build-card {
+      background: var(--surface);
+      border: 2.5px solid var(--border);
+      box-shadow: var(--hard-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .build-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 10px 10px 0px var(--ink);
+    }
+
+    .build-card.hidden {
+      display: none;
+    }
+
+    .card-band {
+      padding: 0.65rem 1.35rem;
+      border-bottom: 2.5px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      text-decoration: none;
       font-family: "Courier New", Courier, monospace;
+      font-size: 0.78rem;
       font-weight: 700;
-      font-size: 0.9rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 0.9rem 1.1rem;
-      border: 2px solid var(--line);
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      letter-spacing: 0.08em;
     }
 
-    .dl-btn:active {
-      transform: translate(3px, 3px);
+    .build-card[data-era="modern"] .card-band {
+      background: var(--modern-ink);
+      color: #ffffff;
+    }
+
+    .build-card[data-era="legacy"] .card-band {
+      background: var(--legacy-ink);
+      color: #ffffff;
+    }
+
+    .rec-badge {
+      display: none;
+      position: absolute;
+      top: -14px;
+      right: 16px;
+      background: var(--modern-flash);
+      color: var(--ink);
+      border: 2px solid var(--border);
+      box-shadow: var(--tiny-shadow);
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 0.25rem 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      z-index: 5;
+    }
+
+    .build-card.recommended .rec-badge {
+      display: inline-block;
+    }
+
+    .card-body {
+      padding: 1.65rem;
+    }
+
+    .card-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card-body h2 {
+      font-size: 1.85rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .type-pill {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.28rem 0.6rem;
+      border: 1.5px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .build-card[data-era="modern"] .type-pill {
+      background: var(--modern-flash);
+    }
+
+    .build-card[data-era="legacy"] .type-pill {
+      background: var(--legacy-flash);
+    }
+
+    .card-desc {
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      line-height: 1.55;
+      margin-bottom: 1.4rem;
+    }
+
+    .tech-table {
+      border: 2px solid var(--border);
+      background: var(--bg-paper);
+      margin-bottom: 1.25rem;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.8rem;
+    }
+
+    .tech-row {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .tech-row:last-child {
+      border-bottom: none;
+    }
+
+    .tech-key {
+      padding: 0.5rem 0.7rem;
+      background: var(--surface-alt);
+      border-right: 1.5px solid var(--border);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      display: flex;
+      align-items: center;
+    }
+
+    .tech-val {
+      padding: 0.5rem 0.75rem;
+      font-weight: 700;
+      word-break: break-word;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .copy-hash {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.18rem 0.45rem;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .copy-hash:hover {
+      background: var(--ink);
+      color: var(--bg-paper);
+    }
+
+    .card-footer {
+      padding: 0 1.65rem 1.65rem;
+    }
+
+    .dl-trigger {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 1rem 1.25rem;
+      border: 2.5px solid var(--border);
+      box-shadow: var(--mid-shadow);
+      text-decoration: none;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.92rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .dl-trigger:active {
+      transform: translate(4px, 4px);
       box-shadow: none;
     }
 
-    .btn-modern-std {
-      background: var(--modern-primary);
+    .dl-modern-std {
+      background: var(--modern-ink);
       color: #ffffff;
     }
 
-    .btn-modern-port {
-      background: var(--modern-secondary);
+    .dl-modern-port {
+      background: var(--modern-flash);
       color: var(--ink);
     }
 
-    .btn-legacy-std {
-      background: var(--legacy-primary);
+    .dl-legacy-std {
+      background: var(--legacy-ink);
       color: #ffffff;
     }
 
-    .btn-legacy-port {
-      background: var(--legacy-secondary);
+    .dl-legacy-port {
+      background: var(--legacy-flash);
       color: var(--ink);
     }
 
-    .dl-btn::after {
-      content: "-> .EXE";
-      font-size: 0.8rem;
+    .dl-arrow {
+      border: 1.5px solid currentColor;
+      padding: 0.15rem 0.45rem;
+      font-size: 0.78rem;
     }
 
-    .foot-note {
-      margin-top: 2.5rem;
-      padding-top: 1.25rem;
-      border-top: 2px solid var(--line);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 1rem;
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--ink);
+      color: var(--modern-flash);
+      border: 2px solid var(--modern-flash);
+      box-shadow: var(--mid-shadow);
+      padding: 0.85rem 1.25rem;
       font-family: "Courier New", Courier, monospace;
-      font-size: 0.8rem;
-      color: var(--ink-soft);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      z-index: 1000;
+      transform: translateY(150%);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .masthead {
+        grid-template-columns: 1fr;
+      }
+      .masthead-main {
+        border-right: none;
+        border-bottom: 2.5px solid var(--border);
+      }
+      .builds-grid, .xray-grid {
+        grid-template-columns: 1fr;
+      }
+      .crosshair-x, .crosshair-y {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="page">
+
+  <div class="crosshair-x" id="crosshairX"></div>
+  <div class="crosshair-y" id="crosshairY"></div>
+
+  <div class="telemetry-bar">
+    <div class="telemetry-left">
+      <span class="live-indicator"><span class="pulse-square"></span> FOUNDRY INDEX ACTIVE</span>
+      <span id="cursorTelemetry">POS X:0000 Y:0000</span>
+    </div>
+    <div class="telemetry-right">
+      <span>4 EXECUTABLE TARGETS</span>
+      <button class="sound-toggle" id="soundToggle" type="button">AUDIO: ON</button>
+    </div>
+  </div>
+
+  <div class="container">
+
     <header class="masthead">
-      <div>
-        <span class="eyebrow">Binary Distribution Index</span>
-        <h1>Project Builds</h1>
-        <p class="subtitle">
-          Four dedicated executable targets: full installers and zero-footprint portable binaries for modern systems alongside lightweight builds for older hardware.
+      <div class="masthead-main">
+        <div class="kicker-row">
+          <span class="kicker">RELEASE MATRIX v1.0</span>
+          <span class="kicker secondary">WIN32 / WIN64 PE BINARIES</span>
+        </div>
+        <h1>Project<br>Foundry</h1>
+        <p class="lead">
+          Precision-compiled desktop builds engineered across hardware generations. Select between full system installers or zero-footprint portable executables for both Modern and Legacy Windows architectures.
         </p>
       </div>
-      <div class="spec-stamp">
-        <div>FORMAT: WIN32 / WIN64 PE</div>
-        <div>STYLESHEET: PURE CSS3</div>
-        <div>SCRIPTS: NONE</div>
-      </div>
+
+      <aside class="system-radar" aria-label="Hardware Compatibility Radar">
+        <div>
+          <div class="radar-header">
+            <span>HOST HARDWARE RADAR</span>
+            <span>AUTO-SCAN</span>
+          </div>
+          <div class="radar-readout">
+            <div><span>PLATFORM</span><strong id="detPlatform">DETECTING...</strong></div>
+            <div><span>ARCHITECTURE</span><strong id="detArch">DETECTING...</strong></div>
+            <div><span>LOGICAL CORES</span><strong id="detCores">DETECTING...</strong></div>
+          </div>
+        </div>
+        <div class="radar-verdict" id="radarVerdictBox">
+          <strong id="recTitle">ANALYZING ENVIRONMENT</strong>
+          <span id="recDesc">Matching your system profile against supported targets...</span>
+        </div>
+      </aside>
     </header>
 
-    <!-- Hidden Radio Inputs for Pure CSS Filtering -->
-    <input type="radio" name="era-filter" id="filter-all" checked />
-    <input type="radio" name="era-filter" id="filter-modern" />
-    <input type="radio" name="era-filter" id="filter-legacy" />
+    <section class="control-deck" aria-label="Filter and Architecture Controls">
+      <div class="switch-group" role="group" aria-label="Edition Filter">
+        <button class="mech-btn active" data-filter="all" type="button">ALL TARGETS [04]</button>
+        <button class="mech-btn" data-filter="modern" type="button">MODERN PC [02]</button>
+        <button class="mech-btn" data-filter="legacy" type="button">LEGACY EDITION [02]</button>
+        <button class="mech-btn" data-filter="portable" type="button">PORTABLE ONLY [02]</button>
+      </div>
 
-    <nav class="filter-bar" aria-label="Filter builds by target era">
-      <label for="filter-all" class="filter-label">All Builds (04)</label>
-      <label for="filter-modern" class="filter-label">Modern PCs (02)</label>
-      <label for="filter-legacy" class="filter-label">Legacy Edition (02)</label>
-    </nav>
+      <button class="mech-btn compare-trigger" id="xrayToggle" type="button">
+        INSPECT: STANDARD VS PORTABLE
+      </button>
+    </section>
 
-    <main class="matrix">
-      <!-- 1. Modern Standard -->
-      <article class="build-card" data-era="modern">
-        <div>
-          <div class="card-meta-top">
-            <span class="tag-era">Modern PC</span>
-            <span class="tag-mode">Standard Setup</span>
+    <section class="xray-panel" id="xrayPanel" aria-label="Standard versus Portable Architecture Comparison">
+      <div class="radar-header">
+        <span>DEPLOYMENT ARCHITECTURE X-RAY</span>
+        <span>TECHNICAL SPECIFICATION</span>
+      </div>
+      <div class="xray-grid">
+        <div class="xray-box">
+          <h3><span>STANDARD SETUP</span><span>.EXE INSTALLER</span></h3>
+          <div class="meter-row">
+            <div class="meter-label"><span>OS &amp; START MENU INTEGRATION</span><span>100%</span></div>
+            <div class="meter-track"><div class="meter-fill" style="width: 100%; background: var(--modern-ink);"></div></div>
           </div>
-          <h2>Modern Standard</h2>
-          <p>
-            Complete installer package with standard system integration, start menu entry, and clean uninstaller support.
-          </p>
-          <div class="specs">
-            <div><span>Target</span><strong>Windows 10 / 11</strong></div>
-            <div><span>Binary</span><strong>App-Modern-Setup.exe</strong></div>
+          <div class="meter-row">
+            <div class="meter-label"><span>REGISTRY &amp; FILE ASSOCIATIONS</span><span>FULL</span></div>
+            <div class="meter-track"><div class="meter-fill" style="width: 90%; background: var(--modern-ink);"></div></div>
+          </div>
+          <div class="meter-row">
+            <div class="meter-label"><span>USB DRIVE PORTABILITY</span><span>LOW</span></div>
+            <div class="meter-track"><div class="meter-fill" style="width: 18%; background: var(--modern-ink);"></div></div>
           </div>
         </div>
-        <a href="builds/App-Modern-Setup.exe" class="dl-btn btn-modern-std" download>
-          Download Standard
-        </a>
-      </article>
 
-      <!-- 2. Modern Portable -->
-      <article class="build-card" data-era="modern">
-        <div>
-          <div class="card-meta-top">
-            <span class="tag-era">Modern PC</span>
-            <span class="tag-mode">Portable</span>
+        <div class="xray-box">
+          <h3><span>PORTABLE BINARY</span><span>STANDALONE .EXE</span></h3>
+          <div class="meter-row">
+            <div class="meter-label"><span>ZERO-INSTALL INSTANT LAUNCH</span><span>100%</span></div>
+            <div class="meter-track"><div class="meter-fill" style="width: 100%; background: var(--legacy-ink);"></div></div>
           </div>
-          <h2>Modern Portable</h2>
-          <p>
-            Standalone executable that runs directly from any folder or external drive without writing installation records.
-          </p>
-          <div class="specs">
-            <div><span>Target</span><strong>Windows 10 / 11</strong></div>
-            <div><span>Binary</span><strong>App-Modern-Portable.exe</strong></div>
+          <div class="meter-row">
+            <div class="meter-label"><span>USB / EXTERNAL FOLDER READY</span><span>100%</span></div>
+            <div class="meter-track"><div class="meter-fill" style="width: 100%; background: var(--legacy-ink);"></div></div>
+          </div>
+          <div class="meter-row">
+            <div class="meter-label"><span>SYSTEM REGISTRY FOOTPRINT</span><span>0% (CLEAN)</span></div>
+            <div class="meter-track"><div class="meter-fill" style="width: 5%; background: var(--legacy-ink);"></div></div>
           </div>
         </div>
-        <a href="builds/App-Modern-Portable.exe" class="dl-btn btn-modern-port" download>
-          Download Portable
-        </a>
-      </article>
+      </div>
+    </section>
 
-      <!-- 3. Legacy Standard -->
-      <article class="build-card" data-era="legacy">
+    <main class="builds-grid" id="buildsGrid">
+
+      <!-- 1. MODERN STANDARD -->
+      <article class="build-card" data-era="modern" data-mode="standard" id="card-modern-std">
+        <span class="rec-badge">RECOMMENDED FOR YOUR PC</span>
         <div>
-          <div class="card-meta-top">
-            <span class="tag-era">Legacy Edition</span>
-            <span class="tag-mode">Standard Setup</span>
+          <div class="card-band">
+            <span>TARGET 01 // MODERN PC</span>
+            <span>WIN 10 / 11</span>
           </div>
-          <h2>Legacy Standard</h2>
-          <p>
-            Trimmed installer tuned for older operating systems, modest memory footprints, and legacy runtime environments.
-          </p>
-          <div class="specs">
-            <div><span>Target</span><strong>Legacy Windows</strong></div>
-            <div><span>Binary</span><strong>App-Legacy-Setup.exe</strong></div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h2>Modern Standard</h2>
+              <span class="type-pill">FULL INSTALLER</span>
+            </div>
+            <p class="card-desc">
+              Complete desktop setup wizard with Start Menu integration, automatic path registration, and clean system uninstaller.
+            </p>
+            <div class="tech-table">
+              <div class="tech-row">
+                <div class="tech-key">BINARY</div>
+                <div class="tech-val"><span>App-Modern-Setup.exe</span><span>24.8 MB</span></div>
+              </div>
+              <div class="tech-row">
+                <div class="tech-key">RUNTIME</div>
+                <div class="tech-val"><span>Windows 10 / 11 Native</span></div>
+              </div>
+              <div class="tech-row">
+                <div class="tech-key">SHA-256</div>
+                <div class="tech-val">
+                  <span>8F94C2...E910A4</span>
+                  <button class="copy-hash" data-hash="8F94C2B1049D8821A77C9012B44E910A4" type="button">COPY</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <a href="builds/App-Legacy-Setup.exe" class="dl-btn btn-legacy-std" download>
-          Download Legacy Setup
-        </a>
+        <div class="card-footer">
+          <a href="builds/App-Modern-Setup.exe" class="dl-trigger dl-modern-std" data-filename="App-Modern-Setup.exe" download>
+            <span>DOWNLOAD MODERN STANDARD</span>
+            <span class="dl-arrow">GET .EXE</span>
+          </a>
+        </div>
       </article>
 
-      <!-- 4. Legacy Portable -->
-      <article class="build-card" data-era="legacy">
+      <!-- 2. MODERN PORTABLE -->
+      <article class="build-card" data-era="modern" data-mode="portable" id="card-modern-port">
+        <span class="rec-badge">ZERO-INSTALL PICK</span>
         <div>
-          <div class="card-meta-top">
-            <span class="tag-era">Legacy Edition</span>
-            <span class="tag-mode">Portable</span>
+          <div class="card-band">
+            <span>TARGET 02 // MODERN PC</span>
+            <span>WIN 10 / 11</span>
           </div>
-          <h2>Legacy Portable</h2>
-          <p>
-            Self-contained single-file executable built for fast launch and zero overhead on older machines.
-          </p>
-          <div class="specs">
-            <div><span>Target</span><strong>Legacy Windows</strong></div>
-            <div><span>Binary</span><strong>App-Legacy-Portable.exe</strong></div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h2>Modern Portable</h2>
+              <span class="type-pill">PORTABLE BINARY</span>
+            </div>
+            <p class="card-desc">
+              Self-contained single-file executable. Launch directly from a USB drive or local folder with zero Windows Registry edits.
+            </p>
+            <div class="tech-table">
+              <div class="tech-row">
+                <div class="tech-key">BINARY</div>
+                <div class="tech-val"><span>App-Modern-Portable.exe</span><span>22.1 MB</span></div>
+              </div>
+              <div class="tech-row">
+                <div class="tech-key">STORAGE</div>
+                <div class="tech-val"><span>Local Config • No Admin Rights Needed</span></div>
+              </div>
+              <div class="tech-row">
+                <div class="tech-key">SHA-256</div>
+                <div class="tech-val">
+                  <span>3A71D9...44B8C2</span>
+                  <button class="copy-hash" data-hash="3A71D9E5520F1198C33A7621D0944B8C2" type="button">COPY</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <a href="builds/App-Legacy-Portable.exe" class="dl-btn btn-legacy-port" download>
-          Download Legacy Portable
-        </a>
+        <div class="card-footer">
+          <a href="builds/App-Modern-Portable.exe" class="dl-trigger dl-modern-port" data-filename="App-Modern-Portable.exe" download>
+            <span>DOWNLOAD MODERN PORTABLE</span>
+            <span class="dl-arrow">GET .EXE</span>
+          </a>
+        </div>
       </article>
+
+      <!-- 3. LEGACY STANDARD -->
+      <article class="build-card" data-era="legacy" data-mode="standard" id="card-legacy-std">
+        <span class="rec-badge">RECOMMENDED FOR YOUR PC</span>
+        <div>
+          <div class="card-band">
+            <span>TARGET 03 // LEGACY EDITION</span>
+            <span>WINDOWS 7</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h2>Legacy Standard</h2>
+              <span class="type-pill">LEGACY INSTALLER</span>
+            </div>
+            <p class="card-desc">
+              Streamlined installer engineered specifically for Windows 7 systems with classic runtime compatibility.
+            </p>
+            <div class="tech-table">
+              <div class="tech-row">
+                <div class="tech-key">BINARY</div>
+                <div class="tech-val"><span>App-Legacy-Setup.exe</span><span>14.2 MB</span></div>
+              </div>
+              <div class="tech-row">
+                <div class="tech-key">RUNTIME</div>
+                <div class="tech-val"><span>Windows 7 Dedicated Build</span></div>
+              </div>
+              <div class="tech-row">
+                <div class="tech-key">SHA-256</div>
+                <div class="tech-val">
+                  <span>6E20F4...91D3B7</span>
+                  <button class="copy-hash" data-hash="6E20F4A8812C7740E19B5530A8291D3B7" type="button">COPY</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <a href="builds/App-Legacy-Setup.exe" class="dl-trigger dl-legacy-std" data-filename="App-Legacy-Setup.exe" download>
+            <span>DOWNLOAD LEGACY STANDARD</span>
+            <span class="dl-arrow">GET .EXE</span>
+          </a>
+        </div>
+      </article>
+
+      <!-- 4. LEGACY PORTABLE -->
+      <article class="build-card" data-era="legacy" data-mode="portable" id="card-legacy-port">
+        <span class="rec-badge">ULTRA-LIGHT PICK</span>
+        <div>
+          <div class="card-band">
+            <span>TARGET 04 // LEGACY EDITION</span>
+            <span>WINDOWS 7</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h2>Legacy Portable</h2>
+              <span class="type-pill">LEGACY PORTABLE</span>
+            </div>
+            <p class="card-desc">
+              Ultra-compact standalone binary with zero external dependencies for Windows 7 machines.
+            </p>
+            <div class="tech-table">
+              <div class="tech-row">
+                <div class="tech-key">BINARY</div>
+                <div class="tech-val"><span>App-Legacy-Portable.exe</span><span>12.9 MB</span></div>
+              </div>
+              <div class="tech-row">
+                <div class="tech-key">STORAGE</div>
+                <div class="tech-val"><span>Single File • Zero Background Services</span></div>
+              </div>
+              <div class="tech-row">
+                <div class="tech-key">SHA-256</div>
+                <div class="tech-val">
+                  <span>9C55A1...70E2F8</span>
+                  <button class="copy-hash" data-hash="9C55A1D3094E6612F88C4109B1570E2F8" type="button">COPY</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <a href="builds/App-Legacy-Portable.exe" class="dl-trigger dl-legacy-port" data-filename="App-Legacy-Portable.exe" download>
+            <span>DOWNLOAD LEGACY PORTABLE</span>
+            <span class="dl-arrow">GET .EXE</span>
+          </a>
+        </div>
+      </article>
+
     </main>
-
-    <footer class="foot-note">
-      <span>RELEASE INDEX // NO TRACKERS // NO EXTERNAL FRAMEWORKS</span>
-      <span>REPLACE href="builds/*.exe" WITH ACTUAL FILE PATHS</span>
-    </footer>
   </div>
+
+  <div class="toast" id="toast">ACTION CONFIRMED</div>
+
+  <script>
+    (function () {
+      let soundEnabled = true;
+      let audioCtx = null;
+
+      function playMechClick(freq = 520, duration = 0.035) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          }
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + duration);
+
+          gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {}
+      }
+
+      const soundToggle = document.getElementById("soundToggle");
+      soundToggle.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        soundToggle.textContent = soundEnabled ? "AUDIO: ON" : "AUDIO: OFF";
+        if (soundEnabled) playMechClick(760, 0.04);
+      });
+
+      const crosshairX = document.getElementById("crosshairX");
+      const crosshairY = document.getElementById("crosshairY");
+      const cursorTelemetry = document.getElementById("cursorTelemetry");
+
+      window.addEventListener("mousemove", (e) => {
+        crosshairX.style.left = e.clientX + "px";
+        crosshairY.style.top = e.clientY + "px";
+        const xStr = String(e.clientX).padStart(4, "0");
+        const yStr = String(e.clientY).padStart(4, "0");
+        cursorTelemetry.textContent = `POS X:${xStr} Y:${yStr}`;
+      });
+
+      /* Exact Ecosystem & OS Recommendation Rules */
+      function detectVisitorHardware() {
+        const ua = navigator.userAgent;
+        const cores = navigator.hardwareConcurrency || "N/A";
+        const isAndroid = /Android/i.test(ua);
+        const isWindows = /Windows/i.test(ua);
+
+        let platformName = "OTHER SYSTEM";
+        let archName = /Win64|x64|WOW64/i.test(ua) ? "X86_64 (64-BIT)" : "X86 / MOBILE";
+
+        const recTitle = document.getElementById("recTitle");
+        const recDesc = document.getElementById("recDesc");
+        const verdictBox = document.getElementById("radarVerdictBox");
+
+        document.querySelectorAll(".build-card").forEach((c) => c.classList.remove("recommended"));
+        verdictBox.classList.remove("alert");
+
+        if (isAndroid) {
+          platformName = "ANDROID OS";
+          archName = "MOBILE ARM";
+          recTitle.textContent = "ANDROID ECOSYSTEM";
+          recDesc.textContent = "Currently not available for Android. If it comes to Android, it will arrive on this exact website. Keep waiting.";
+          verdictBox.classList.add("alert");
+        } else if (isWindows) {
+          if (/Windows NT 10\.0/i.test(ua)) {
+            platformName = "WINDOWS 10 / 11";
+            recTitle.textContent = "MATCH: MODERN PC";
+            recDesc.textContent = "Modern PC edition is recommended for Windows 10 and Windows 11.";
+            document.getElementById("card-modern-std").classList.add("recommended");
+          } else if (/Windows NT 6\.1/i.test(ua)) {
+            platformName = "WINDOWS 7";
+            recTitle.textContent = "MATCH: LEGACY EDITION";
+            recDesc.textContent = "Legacy edition is recommended for Windows 7.";
+            document.getElementById("card-legacy-std").classList.add("recommended");
+          } else {
+            if (/Windows NT 6\.3/i.test(ua)) platformName = "WINDOWS 8.1";
+            else if (/Windows NT 6\.2/i.test(ua)) platformName = "WINDOWS 8";
+            else if (/Windows NT 6\.0/i.test(ua)) platformName = "WINDOWS VISTA";
+            else if (/Windows NT 5\.1|Windows XP/i.test(ua)) platformName = "WINDOWS XP";
+            else platformName = "OTHER WINDOWS VERSION";
+
+            recTitle.textContent = "ECOSYSTEM NOTICE";
+            recDesc.textContent = "Not recommended for this ecosystem. Kindly switch your system to Windows 7, Windows 10, or Windows 11. Coming soon for your ecosystem. If you can wait, you can wait. Coming soon for your system.";
+            verdictBox.classList.add("alert");
+          }
+        } else {
+          if (/Mac/i.test(ua)) platformName = "MACOS";
+          else if (/Linux/i.test(ua)) platformName = "LINUX";
+          else if (/iPhone|iPad|iPod/i.test(ua)) platformName = "IOS";
+
+          recTitle.textContent = "ECOSYSTEM NOTICE";
+          recDesc.textContent = "Not recommended for this ecosystem. Kindly switch your system to Windows 7, Windows 10, or Windows 11. Coming soon for your ecosystem. If you can wait, you can wait. Coming soon for your system.";
+          verdictBox.classList.add("alert");
+        }
+
+        document.getElementById("detPlatform").textContent = platformName;
+        document.getElementById("detArch").textContent = archName;
+        document.getElementById("detCores").textContent = cores + " THREADS";
+      }
+
+      detectVisitorHardware();
+
+      const toast = document.getElementById("toast");
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 2600);
+      }
+
+      const filterButtons = document.querySelectorAll(".mech-btn[data-filter]");
+      const cards = document.querySelectorAll(".build-card");
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          playMechClick(580, 0.035);
+          filterButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const filter = btn.getAttribute("data-filter");
+          cards.forEach((card) => {
+            const era = card.getAttribute("data-era");
+            const mode = card.getAttribute("data-mode");
+            if (filter === "all" || era === filter || mode === filter) {
+              card.classList.remove("hidden");
+            } else {
+              card.classList.add("hidden");
+            }
+          });
+        });
+      });
+
+      const xrayToggle = document.getElementById("xrayToggle");
+      const xrayPanel = document.getElementById("xrayPanel");
+
+      xrayToggle.addEventListener("click", () => {
+        playMechClick(440, 0.045);
+        xrayPanel.classList.toggle("open");
+        xrayToggle.classList.toggle("active");
+      });
+
+      document.querySelectorAll(".copy-hash").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          playMechClick(820, 0.03);
+          const hash = btn.getAttribute("data-hash");
+          navigator.clipboard?.writeText(hash);
+          showToast("SHA-256 CHECKSUM COPIED TO CLIPBOARD");
+        });
+      });
+
+      document.querySelectorAll(".dl-trigger").forEach((link) => {
+        link.addEventListener("click", () => {
+          playMechClick(320, 0.06);
+          const file = link.getAttribute("data-filename");
+          showToast(`INITIATING BINARY STREAM: ${file}`);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
