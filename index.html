@@ -954,15 +954,23 @@
         cursorTelemetry.textContent = `POS X:${xStr} Y:${yStr}`;
       });
 
-      /* Exact Ecosystem & OS Recommendation Rules */
+      /* Exact Ecosystem & OS Recommendation Rules (Fixed Android / Linux Mobile detection) */
       function detectVisitorHardware() {
-        const ua = navigator.userAgent;
+        const ua = navigator.userAgent || "";
+        const plat = navigator.platform || "";
         const cores = navigator.hardwareConcurrency || "N/A";
-        const isAndroid = /Android/i.test(ua);
-        const isWindows = /Windows/i.test(ua);
+        const hasTouch = (navigator.maxTouchPoints && navigator.maxTouchPoints > 0) || "ontouchstart" in window;
+
+        const isLinux = /Linux/i.test(ua) || /Linux/i.test(plat);
+        const isAndroid =
+          /Android/i.test(ua) ||
+          (navigator.userAgentData && navigator.userAgentData.platform === "Android") ||
+          (isLinux && (hasTouch || /Mobile|armv|aarch64|x86/i.test(plat)));
+
+        const isWindows = !isAndroid && /Windows/i.test(ua);
 
         let platformName = "OTHER SYSTEM";
-        let archName = /Win64|x64|WOW64/i.test(ua) ? "X86_64 (64-BIT)" : "X86 / MOBILE";
+        let archName = /Win64|x64|WOW64|x86_64/i.test(ua + " " + plat) ? "X86_64 (64-BIT)" : "X86 / MOBILE";
 
         const recTitle = document.getElementById("recTitle");
         const recDesc = document.getElementById("recDesc");
@@ -972,8 +980,8 @@
         verdictBox.classList.remove("alert");
 
         if (isAndroid) {
-          platformName = "ANDROID OS";
-          archName = "MOBILE ARM";
+          platformName = "ANDROID (LINUX MOBILE)";
+          archName = /x86/i.test(plat + " " + ua) ? "X86 MOBILE" : "ARM MOBILE";
           recTitle.textContent = "ANDROID ECOSYSTEM";
           recDesc.textContent = "Currently not available for Android. If it comes to Android, it will arrive on this exact website. Keep waiting.";
           verdictBox.classList.add("alert");
@@ -1001,7 +1009,7 @@
           }
         } else {
           if (/Mac/i.test(ua)) platformName = "MACOS";
-          else if (/Linux/i.test(ua)) platformName = "LINUX";
+          else if (isLinux) platformName = "LINUX DESKTOP";
           else if (/iPhone|iPad|iPod/i.test(ua)) platformName = "IOS";
 
           recTitle.textContent = "ECOSYSTEM NOTICE";
@@ -1077,6 +1085,9 @@
         });
       });
     })();
-  </script>
+   </script>
+  
+
+
 </body>
 </html>
