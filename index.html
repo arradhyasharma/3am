@@ -1,32 +1,79 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RELEASE STUDIO // KINETIC MONOGRAPH &amp; SYNTH</title>
+  <title>RELEASE STUDIO // DARK &amp; LIGHT MONOGRAPH</title>
   <style>
-    :root {
-      /* Unmistakable Tactile Industrial-Editorial Palette (Zero Generic SaaS Purple/Glass) */
+    /* DARK MODE (Default) */
+    :root,
+    [data-theme="dark"] {
       --bg: #111215;
-      --paper: #f6f2e9;
-      --paper-2: #eae3d2;
+      --surface-elevated: #171920;
+      --surface-pill: #222530;
+      --card-bg: #f6f2e9;
+      --card-sub: #eae3d2;
+      --card-white: #ffffff;
       --ink: #111215;
       --ink-soft: #4a4d57;
-      --ink-light: #f6f2e9;
-      --muted-light: #a2a6b2;
+      --on-dark: #f6f2e9;
+      --on-dark-muted: #a2a6b2;
 
-      /* Bold Signature Accents */
-      --acid: #d9ff3d;       /* Electric Chartreuse-Lime */
-      --vermilion: #ff3b1d;  /* High-Voltage Vermilion */
-      --cobalt: #2347ff;     /* Hyper Cobalt */
-      --gold: #ffb800;       /* Warm Industrial Gold */
-      --mint: #00c98d;       /* Crisp Signal Mint */
+      --acid: #d9ff3d;
+      --vermilion: #ff3b1d;
+      --cobalt: #2347ff;
+      --gold: #ffb800;
+      --mint: #00c98d;
 
       --border-heavy: 3px solid var(--ink);
-      --border-light: 1.5px solid rgba(246, 242, 233, 0.16);
-      --shadow-hard: 8px 8px 0px var(--acid);
-      --shadow-ink: 7px 7px 0px var(--ink);
+      --border-panel: 2px solid rgba(246, 242, 233, 0.22);
+      --border-subpanel: 2px solid rgba(246, 242, 233, 0.18);
+      --shadow-poster: 8px 8px 0px var(--acid);
+      --shadow-radar: 8px 8px 0px var(--cobalt);
+      --shadow-card: 7px 7px 0px var(--ink);
+      --shadow-card-hover: 11px 11px 0px var(--acid);
+      --shadow-synth: 5px 5px 0px var(--gold);
       --shadow-btn: 4px 4px 0px var(--ink);
+
+      --draft-line: rgba(246, 242, 233, 0.03);
+      --highlight-mark: rgba(217, 255, 61, 0.58);
+      --select-bg: #171920;
+      --select-fg: var(--acid);
+    }
+
+    /* LIGHT MODE */
+    [data-theme="light"] {
+      --bg: #fbf8f1;
+      --surface-elevated: #efe9da;
+      --surface-pill: #e5decb;
+      --card-bg: #ffffff;
+      --card-sub: #f3eee1;
+      --card-white: #fcfaf5;
+      --ink: #111215;
+      --ink-soft: #3d414c;
+      --on-dark: #111215;
+      --on-dark-muted: #4b505d;
+
+      --acid: #c8f527;
+      --vermilion: #ff3b1d;
+      --cobalt: #2347ff;
+      --gold: #ffb800;
+      --mint: #00b881;
+
+      --border-heavy: 3px solid var(--ink);
+      --border-panel: 3px solid var(--ink);
+      --border-subpanel: 3px solid var(--ink);
+      --shadow-poster: 8px 8px 0px var(--ink);
+      --shadow-radar: 8px 8px 0px var(--cobalt);
+      --shadow-card: 7px 7px 0px var(--ink);
+      --shadow-card-hover: 11px 11px 0px var(--cobalt);
+      --shadow-synth: 5px 5px 0px var(--ink);
+      --shadow-btn: 4px 4px 0px var(--ink);
+
+      --draft-line: rgba(17, 18, 21, 0.045);
+      --highlight-mark: rgba(200, 245, 39, 0.65);
+      --select-bg: #111215;
+      --select-fg: var(--acid);
     }
 
     * {
@@ -41,18 +88,15 @@
 
     body {
       background-color: var(--bg);
-      color: var(--ink-light);
-      font-family: "Arial Black", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      color: var(--on-dark);
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    body, p, span, div, select, button, a {
-      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    }
-
-    h1, h2, .brand-mark, .stamp-badge, .cta-btn, .filter-pill, .synth-play {
+    h1, h2, .stamp-badge, .cta-btn, .filter-pill, .synth-play {
       font-family: "Arial Black", "Helvetica Neue", Helvetica, Arial, sans-serif;
     }
 
@@ -65,14 +109,14 @@
       background-image:
         repeating-linear-gradient(
           -45deg,
-          rgba(246, 242, 233, 0.025) 0px,
-          rgba(246, 242, 233, 0.025) 2px,
+          var(--draft-line) 0px,
+          var(--draft-line) 2px,
           transparent 2px,
           transparent 28px
         );
     }
 
-    /* Top Marquee Ticker Strip */
+    /* Top Telemetry Strip */
     .marquee-bar {
       position: sticky;
       top: 0;
@@ -131,7 +175,7 @@
     }
 
     .top-action-btn {
-      background: var(--paper);
+      background: #ffffff;
       color: var(--ink);
       border: 2px solid var(--ink);
       box-shadow: 2px 2px 0px var(--ink);
@@ -145,12 +189,17 @@
     }
 
     .top-action-btn:hover {
-      background: #ffffff;
+      background: var(--card-sub);
     }
 
     .top-action-btn:active {
       transform: translate(2px, 2px);
       box-shadow: none;
+    }
+
+    .top-action-btn.theme-toggle {
+      background: var(--ink);
+      color: var(--acid);
     }
 
     /* Main Layout */
@@ -162,7 +211,7 @@
       padding: 2.25rem 1.4rem 5rem;
     }
 
-    /* Asymmetric Split Hero: Massive Acid-Framed Title + Dark Radar Console */
+    /* Asymmetric Split Hero */
     .hero-split {
       display: grid;
       grid-template-columns: 1.5fr 1fr;
@@ -172,10 +221,10 @@
     }
 
     .poster-block {
-      background: var(--paper);
+      background: var(--card-bg);
       color: var(--ink);
       border: var(--border-heavy);
-      box-shadow: var(--shadow-hard);
+      box-shadow: var(--shadow-poster);
       padding: 2.25rem;
       display: flex;
       flex-direction: column;
@@ -230,7 +279,7 @@
 
     .poster-copy strong {
       color: var(--ink);
-      background: rgba(217, 255, 61, 0.55);
+      background: var(--highlight-mark);
       padding: 0.05rem 0.25rem;
     }
 
@@ -238,7 +287,7 @@
     .radar-switcher {
       margin-top: 1.65rem;
       padding-top: 1.1rem;
-      border-top: 2px dashed rgba(17, 18, 21, 0.25);
+      border-top: 2px dashed rgba(17, 18, 21, 0.28);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -255,7 +304,7 @@
     }
 
     .os-btn {
-      background: var(--paper-2);
+      background: var(--card-sub);
       color: var(--ink);
       border: 2px solid var(--ink);
       font-family: "Courier New", Courier, monospace;
@@ -278,9 +327,9 @@
 
     /* Right Column: Host Radar Box */
     .radar-box {
-      background: #171920;
-      border: 2px solid rgba(246, 242, 233, 0.22);
-      box-shadow: 8px 8px 0px var(--cobalt);
+      background: var(--surface-elevated);
+      border: var(--border-panel);
+      box-shadow: var(--shadow-radar);
       padding: 2rem;
       display: flex;
       flex-direction: column;
@@ -294,17 +343,23 @@
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: var(--acid);
-      border-bottom: 1.5px solid rgba(246, 242, 233, 0.16);
+      color: var(--on-dark);
+      border-bottom: 2px solid var(--ink);
       padding-bottom: 0.55rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
+    [data-theme="dark"] .radar-heading {
+      color: var(--acid);
+      border-bottom-color: rgba(246, 242, 233, 0.18);
+    }
+
     .radar-mode-pill {
       background: var(--cobalt);
       color: #ffffff;
+      border: 1.5px solid var(--ink);
       padding: 0.16rem 0.55rem;
       font-size: 0.68rem;
     }
@@ -318,20 +373,24 @@
     .radar-list div {
       display: flex;
       justify-content: space-between;
-      padding: 0.45rem 0;
-      border-bottom: 1px dashed rgba(246, 242, 233, 0.14);
+      padding: 0.48rem 0;
+      border-bottom: 1.5px dashed rgba(17, 18, 21, 0.22);
+    }
+
+    [data-theme="dark"] .radar-list div {
+      border-bottom-color: rgba(246, 242, 233, 0.15);
     }
 
     .radar-list span {
-      color: var(--muted-light);
+      color: var(--on-dark-muted);
     }
 
     .radar-list strong {
-      color: var(--ink-light);
+      color: var(--on-dark);
     }
 
     .verdict-card {
-      background: var(--paper);
+      background: var(--card-bg);
       color: var(--ink);
       border: 2.5px solid var(--ink);
       box-shadow: 4px 4px 0px var(--acid);
@@ -358,10 +417,10 @@
       color: var(--vermilion);
     }
 
-    /* Filter Bar + 10-Track Analog-Style Synth Deck */
+    /* Filter Bar + 10-Track Synth Deck */
     .control-deck {
-      background: #171920;
-      border: 2px solid rgba(246, 242, 233, 0.2);
+      background: var(--surface-elevated);
+      border: var(--border-subpanel);
       padding: 1.15rem 1.35rem;
       margin-bottom: 2.2rem;
       display: flex;
@@ -376,9 +435,9 @@
     }
 
     .filter-pill {
-      background: #222530;
-      color: var(--ink-light);
-      border: 2px solid rgba(246, 242, 233, 0.24);
+      background: var(--surface-pill);
+      color: var(--on-dark);
+      border: 2px solid var(--ink);
       padding: 0.62rem 1.05rem;
       font-size: 0.75rem;
       text-transform: uppercase;
@@ -387,24 +446,29 @@
       transition: all 0.12s ease;
     }
 
+    [data-theme="dark"] .filter-pill {
+      border-color: rgba(246, 242, 233, 0.24);
+    }
+
     .filter-pill:hover {
-      border-color: var(--acid);
-      color: var(--acid);
+      border-color: var(--ink);
+      background: var(--acid);
+      color: var(--ink);
     }
 
     .filter-pill.active {
       background: var(--acid);
       color: var(--ink);
-      border-color: var(--acid);
+      border-color: var(--ink);
       box-shadow: 3px 3px 0px var(--vermilion);
     }
 
     /* Hardware-Inspired 10-Track Synth Console */
     .synth-deck {
-      background: var(--paper);
+      background: var(--card-bg);
       color: var(--ink);
-      border: 3px solid var(--ink);
-      box-shadow: 5px 5px 0px var(--gold);
+      border: var(--border-heavy);
+      box-shadow: var(--shadow-synth);
       padding: 0.8rem 1rem;
       display: grid;
       grid-template-columns: auto 1fr auto;
@@ -419,7 +483,7 @@
     }
 
     .synth-step-btn {
-      background: var(--paper-2);
+      background: var(--card-sub);
       color: var(--ink);
       border: 2px solid var(--ink);
       font-family: "Courier New", Courier, monospace;
@@ -451,8 +515,8 @@
 
     .synth-select {
       width: 100%;
-      background: #171920;
-      color: var(--acid);
+      background: var(--select-bg);
+      color: var(--select-fg);
       border: 2px solid var(--ink);
       font-family: "Courier New", Courier, monospace;
       font-size: 0.76rem;
@@ -492,7 +556,7 @@
       100% { height: 22px; }
     }
 
-    /* 4-Card Kinetic Monograph Grid */
+    /* 4-Card Grid */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -500,10 +564,10 @@
     }
 
     .zip-card {
-      background: var(--paper);
+      background: var(--card-bg);
       color: var(--ink);
       border: var(--border-heavy);
-      box-shadow: var(--shadow-ink);
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -513,7 +577,7 @@
 
     .zip-card:hover {
       transform: translate(-4px, -4px);
-      box-shadow: 11px 11px 0px var(--acid);
+      box-shadow: var(--shadow-card-hover);
     }
 
     .zip-card.hidden {
@@ -590,7 +654,7 @@
       text-transform: uppercase;
       padding: 0.26rem 0.6rem;
       border: 2px solid var(--ink);
-      background: var(--paper-2);
+      background: var(--card-sub);
       white-space: nowrap;
     }
 
@@ -604,7 +668,7 @@
 
     .spec-table {
       border: 2px solid var(--ink);
-      background: #ffffff;
+      background: var(--card-white);
       font-family: "Courier New", Courier, monospace;
       font-size: 0.8rem;
     }
@@ -621,7 +685,7 @@
 
     .spec-key {
       padding: 0.52rem 0.7rem;
-      background: var(--paper-2);
+      background: var(--card-sub);
       border-right: 1.5px solid var(--ink);
       font-weight: 900;
       text-transform: uppercase;
@@ -654,7 +718,7 @@
     }
 
     .badge-state.wait {
-      background: var(--paper-2);
+      background: var(--card-sub);
       color: var(--ink-soft);
     }
 
@@ -733,13 +797,14 @@
 
   <div class="kinetic-bg" aria-hidden="true"></div>
 
-  <!-- Top Acid Telemetry Strip -->
+  <!-- Top Telemetry Strip -->
   <header class="marquee-bar">
     <div class="marquee-left">
       <span class="live-chip">ARCHIVE TELEMETRY</span>
       <span class="counter-readout" id="buildCounter">SCANNING BUILDS/ DIRECTORY...</span>
     </div>
     <div class="marquee-right">
+      <button class="top-action-btn theme-toggle" id="themeToggleBtn" type="button">MODE: DARK</button>
       <button class="top-action-btn" id="rescanBtn" type="button">RESCAN BUILDS</button>
       <button class="top-action-btn" id="sfxBtn" type="button">SFX: ON</button>
     </div>
@@ -1031,6 +1096,33 @@
 
   <script>
     (function () {
+      /* Theme Toggle (Dark Mode / Light Mode with localStorage persistence) */
+      const rootEl = document.documentElement;
+      const themeBtn = document.getElementById("themeToggleBtn");
+
+      function applyTheme(mode) {
+        const nextMode = mode === "light" ? "light" : "dark";
+        rootEl.setAttribute("data-theme", nextMode);
+        themeBtn.textContent = nextMode === "light" ? "MODE: LIGHT" : "MODE: DARK";
+        try {
+          localStorage.setItem("release_studio_theme", nextMode);
+        } catch (e) {}
+      }
+
+      let savedTheme = "dark";
+      try {
+        savedTheme = localStorage.getItem("release_studio_theme") || "dark";
+      } catch (e) {}
+      applyTheme(savedTheme);
+
+      themeBtn.addEventListener("click", () => {
+        const current = rootEl.getAttribute("data-theme") === "light" ? "light" : "dark";
+        const target = current === "dark" ? "light" : "dark";
+        applyTheme(target);
+        playClickSfx(target === "light" ? 740 : 480, 0.032);
+        notify(`SWITCHED TO ${target.toUpperCase()} MODE`);
+      });
+
       /* Shared Web Audio Engine for Tactile SFX + 10 Satisfying Harmonies */
       let audioCtx = null;
       let masterDelay = null;
