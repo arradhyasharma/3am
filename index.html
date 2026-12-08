@@ -3,27 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RELEASE STUDIO // DYNAMIC BINARY HUB</title>
+  <title>RELEASE STUDIO // ARCHIVE DISTRIBUTION</title>
   <style>
     :root {
-      /* Rich Warm Alabaster, Deep Plum-Slate & Architectural Accents */
-      --bg-canvas: #f2ece1;
-      --surface: #fbf9f4;
-      --surface-inset: #e6dfd1;
-      --ink: #141218;
-      --ink-sub: #544f5c;
-      --rule: #141218;
+      /* Swiss Architectural Editorial + Tactile Hardware Palette */
+      --bg-paper: #ede6d8;
+      --bg-elevated: #faf7f0;
+      --bg-recessed: #e2d9c8;
+      --ink-obsidian: #111015;
+      --ink-muted: #524d59;
+      --border-ink: #111015;
 
-      /* Distinct, High-Craft Accents (Zero Cliché Neon Cyan) */
-      --modern-primary: #1b3b8b;   /* Royal Prussian Ink */
-      --modern-pop: #d4f238;       /* Electric Chartreuse Lime */
-      --legacy-primary: #b8292f;   /* Crimson Vermilion */
-      --legacy-pop: #ffae19;       /* Warm Marigold Amber */
-      --live-badge: #0f766e;       /* Deep Verdigris Teal */
+      /* High-Craft Contrast Accents (Zero Cliché Neon Cyan) */
+      --modern-cobalt: #183682;
+      --modern-chartreuse: #d7f53c;
+      --legacy-crimson: #b5242a;
+      --legacy-amber: #ffad1f;
+      --live-emerald: #0d6e5d;
 
-      --hard-lg: 10px 10px 0px var(--ink);
-      --hard-md: 5px 5px 0px var(--ink);
-      --hard-sm: 3px 3px 0px var(--ink);
+      /* Layered Mechanical Shadows */
+      --shadow-hero: 12px 12px 0px var(--ink-obsidian);
+      --shadow-card: 9px 9px 0px var(--ink-obsidian);
+      --shadow-card-hover: 15px 15px 0px var(--ink-obsidian);
+      --shadow-btn: 5px 5px 0px var(--ink-obsidian);
+      --shadow-chip: 3px 3px 0px var(--ink-obsidian);
     }
 
     * {
@@ -37,182 +40,195 @@
     }
 
     body {
-      background-color: var(--bg-canvas);
-      color: var(--ink);
+      background-color: var(--bg-paper);
+      color: var(--ink-obsidian);
       font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
-      /* Fine architectural dot + hairline drafting grid */
+      /* Multi-layer architectural drafting grid + subtle paper grain */
       background-image:
-        radial-gradient(rgba(20, 18, 24, 0.14) 1px, transparent 1px),
-        linear-gradient(to right, rgba(20, 18, 24, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(20, 18, 24, 0.045) 1px, transparent 1px);
-      background-size: 24px 24px, 96px 96px, 96px 96px;
+        radial-gradient(rgba(17, 16, 21, 0.16) 1px, transparent 1px),
+        linear-gradient(to right, rgba(17, 16, 21, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 16, 21, 0.05) 1px, transparent 1px);
+      background-size: 22px 22px, 88px 88px, 88px 88px;
     }
 
-    /* Ambient rotating drafting ring behind hero */
-    .ambient-ring {
+    /* Ambient Kinetic Drafting Compass */
+    .drafting-compass {
       position: fixed;
-      width: 680px;
-      height: 680px;
+      width: 760px;
+      height: 760px;
       border-radius: 50%;
-      border: 1.5px dashed rgba(20, 18, 24, 0.14);
-      top: -220px;
-      right: -220px;
+      border: 1.5px dashed rgba(17, 16, 21, 0.15);
+      top: -260px;
+      right: -260px;
       pointer-events: none;
       z-index: 0;
-      animation: slowSpin 65s linear infinite;
+      animation: rotateCompass 75s linear infinite;
     }
 
-    .ambient-ring::after {
+    .drafting-compass::before {
       content: "";
       position: absolute;
-      inset: 46px;
+      inset: 55px;
       border-radius: 50%;
-      border: 1px solid rgba(27, 59, 139, 0.12);
+      border: 1px solid rgba(24, 54, 130, 0.14);
     }
 
-    @keyframes slowSpin {
+    .drafting-compass::after {
+      content: "";
+      position: absolute;
+      inset: 140px;
+      border-radius: 50%;
+      border: 1px dotted rgba(181, 36, 42, 0.16);
+    }
+
+    @keyframes rotateCompass {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
 
-    /* Top Status Bar */
+    /* Sticky Telemetry & Audio Deck Bar */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 120;
-      background: var(--ink);
-      color: var(--bg-canvas);
-      border-bottom: 2.5px solid var(--ink);
-      padding: 0.6rem 1.5rem;
+      z-index: 150;
+      background: var(--ink-obsidian);
+      color: var(--bg-paper);
+      border-bottom: 3px solid var(--ink-obsidian);
+      padding: 0.65rem 1.5rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      gap: 0.9rem;
       font-family: "Courier New", Courier, monospace;
       font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
     }
 
-    .topbar-side {
+    .topbar-cluster {
       display: flex;
       align-items: center;
-      gap: 1.1rem;
+      gap: 1rem;
       flex-wrap: wrap;
     }
 
-    .pulse-dot {
+    .live-beacon {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      color: var(--modern-pop);
+      color: var(--modern-chartreuse);
       font-weight: 700;
     }
 
-    .pulse-dot::before {
+    .live-beacon::before {
       content: "";
-      width: 8px;
-      height: 8px;
-      background: var(--modern-pop);
+      width: 9px;
+      height: 9px;
+      background: var(--modern-chartreuse);
       display: inline-block;
-      animation: blinkPulse 1.1s steps(2, start) infinite;
+      animation: pulseStep 1.15s steps(2, start) infinite;
     }
 
-    @keyframes blinkPulse {
+    @keyframes pulseStep {
       to { visibility: hidden; }
     }
 
-    .top-btn {
-      background: var(--bg-canvas);
-      color: var(--ink);
-      border: 1.5px solid var(--bg-canvas);
+    .top-control {
+      background: var(--bg-paper);
+      color: var(--ink-obsidian);
+      border: 1.5px solid var(--bg-paper);
       font-family: "Courier New", Courier, monospace;
       font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.24rem 0.65rem;
+      font-weight: 900;
+      padding: 0.28rem 0.72rem;
       cursor: pointer;
       text-transform: uppercase;
+      transition: background 0.14s ease, color 0.14s ease;
     }
 
-    .top-btn:active {
+    .top-control:hover {
+      background: var(--modern-chartreuse);
+      border-color: var(--modern-chartreuse);
+    }
+
+    .top-control:active {
       transform: translateY(2px);
     }
 
-    /* Main Page Shell */
-    .shell {
+    /* Main Layout Container */
+    .container {
       position: relative;
       z-index: 1;
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 2rem 1.5rem 5rem;
+      padding: 2.2rem 1.5rem 5rem;
     }
 
-    /* Hero Masthead + OS Detection Radar */
-    .hero {
-      background: var(--surface);
-      border: 2.5px solid var(--rule);
-      box-shadow: var(--hard-lg);
+    /* Hero Masthead + System Radar */
+    .hero-panel {
+      background: var(--bg-elevated);
+      border: 3px solid var(--border-ink);
+      box-shadow: var(--shadow-hero);
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      margin-bottom: 2rem;
+      grid-template-columns: 1.48fr 1fr;
+      margin-bottom: 2.1rem;
       overflow: hidden;
     }
 
-    .hero-main {
-      padding: 2.25rem;
-      border-right: 2.5px solid var(--rule);
+    .hero-left {
+      padding: 2.4rem;
+      border-right: 3px solid var(--border-ink);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    .hero-badges {
+    .eyebrow-row {
       display: flex;
       flex-wrap: wrap;
       gap: 0.55rem;
-      margin-bottom: 1.15rem;
+      margin-bottom: 1.2rem;
     }
 
-    .h-badge {
+    .eyebrow-pill {
       font-family: "Courier New", Courier, monospace;
-      font-size: 0.74rem;
-      font-weight: 700;
+      font-size: 0.73rem;
+      font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      padding: 0.25rem 0.65rem;
-      border: 1.5px solid var(--rule);
-      background: var(--modern-pop);
+      padding: 0.28rem 0.68rem;
+      border: 1.5px solid var(--border-ink);
+      background: var(--modern-chartreuse);
     }
 
-    .h-badge.muted {
-      background: var(--surface-inset);
+    .eyebrow-pill.sub {
+      background: var(--bg-recessed);
     }
 
     h1 {
-      font-size: clamp(2.8rem, 6.4vw, 5.2rem);
+      font-size: clamp(2.9rem, 6.5vw, 5.4rem);
       font-weight: 900;
-      line-height: 0.9;
-      letter-spacing: -0.045em;
+      line-height: 0.88;
+      letter-spacing: -0.048em;
       text-transform: uppercase;
-      margin-bottom: 1rem;
+      margin-bottom: 1.1rem;
     }
 
-    .hero-copy {
-      font-size: 1.03rem;
-      line-height: 1.55;
-      color: var(--ink-sub);
-      max-width: 56ch;
+    .hero-lead {
+      font-size: 1.04rem;
+      line-height: 1.58;
+      color: var(--ink-muted);
+      max-width: 55ch;
     }
 
-    /* OS Radar Preview Strip */
-    .sim-bar {
-      margin-top: 1.5rem;
-      padding-top: 1rem;
-      border-top: 1.5px dashed rgba(20, 18, 24, 0.28);
+    .radar-test-strip {
+      margin-top: 1.6rem;
+      padding-top: 1.05rem;
+      border-top: 2px dashed rgba(17, 16, 21, 0.25);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -221,283 +237,344 @@
       font-size: 0.72rem;
     }
 
-    .sim-bar > span {
-      font-weight: 700;
-      color: var(--ink-sub);
+    .radar-test-strip > span {
+      font-weight: 900;
+      color: var(--ink-muted);
+      margin-right: 0.2rem;
     }
 
-    .sim-chip {
-      background: var(--bg-canvas);
-      border: 1.5px solid var(--rule);
-      padding: 0.22rem 0.55rem;
+    .sim-pill {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border-ink);
+      padding: 0.25rem 0.6rem;
       font-family: "Courier New", Courier, monospace;
       font-size: 0.7rem;
       font-weight: 700;
       cursor: pointer;
       text-transform: uppercase;
+      transition: background 0.12s ease, color 0.12s ease;
     }
 
-    .sim-chip.active, .sim-chip:hover {
-      background: var(--ink);
-      color: var(--bg-canvas);
+    .sim-pill.active, .sim-pill:hover {
+      background: var(--ink-obsidian);
+      color: var(--bg-paper);
     }
 
-    /* Radar Side */
-    .radar-box {
-      padding: 2rem;
-      background: var(--surface-inset);
+    /* Hero Right: Host System Radar */
+    .hero-right {
+      padding: 2.1rem;
+      background: var(--bg-recessed);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.2rem;
+      gap: 1.25rem;
     }
 
-    .box-head {
+    .panel-header {
       font-family: "Courier New", Courier, monospace;
       font-size: 0.76rem;
-      font-weight: 700;
+      font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      border-bottom: 2px solid var(--rule);
+      border-bottom: 2px solid var(--border-ink);
       padding-bottom: 0.5rem;
       display: flex;
       justify-content: space-between;
     }
 
-    .radar-rows {
+    .telemetry-list {
       font-family: "Courier New", Courier, monospace;
       font-size: 0.83rem;
     }
 
-    .radar-rows div {
+    .telemetry-list div {
       display: flex;
       justify-content: space-between;
-      border-bottom: 1px dashed rgba(20, 18, 24, 0.24);
-      padding: 0.34rem 0;
+      border-bottom: 1px dashed rgba(17, 16, 21, 0.25);
+      padding: 0.38rem 0;
     }
 
-    .verdict {
-      background: var(--ink);
-      color: var(--bg-canvas);
-      border: 2px solid var(--rule);
-      box-shadow: var(--hard-sm);
-      padding: 1rem;
+    .verdict-card {
+      background: var(--ink-obsidian);
+      color: var(--bg-paper);
+      border: 2px solid var(--border-ink);
+      box-shadow: var(--shadow-chip);
+      padding: 1.05rem;
       font-family: "Courier New", Courier, monospace;
       font-size: 0.82rem;
-      line-height: 1.48;
+      line-height: 1.5;
     }
 
-    .verdict strong {
+    .verdict-card strong {
       display: block;
-      color: var(--modern-pop);
-      margin-bottom: 0.3rem;
+      color: var(--modern-chartreuse);
+      margin-bottom: 0.32rem;
       letter-spacing: 0.06em;
     }
 
-    .verdict.warn {
-      border-color: var(--legacy-primary);
+    .verdict-card.warn {
+      border-color: var(--legacy-crimson);
     }
 
-    .verdict.warn strong {
-      color: var(--legacy-pop);
+    .verdict-card.warn strong {
+      color: var(--legacy-amber);
     }
 
-    /* Action Bar: Filters + Auto-Scan Builds Button */
-    .toolbar {
-      background: var(--surface);
-      border: 2.5px solid var(--rule);
-      box-shadow: var(--hard-md);
-      padding: 1rem 1.25rem;
-      margin-bottom: 2rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+    /* JS Synthesizer Music Deck & Filter Bar */
+    .studio-deck {
+      background: var(--bg-elevated);
+      border: 3px solid var(--border-ink);
+      box-shadow: var(--shadow-btn);
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 2.25rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.25rem;
       align-items: center;
-      gap: 1rem;
     }
 
-    .btn-row {
+    .filter-cluster {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.55rem;
+      gap: 0.6rem;
     }
 
-    .tactile-btn {
+    .deck-btn {
       font-family: "Courier New", Courier, monospace;
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-size: 0.79rem;
+      font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      padding: 0.65rem 1rem;
-      background: var(--bg-canvas);
-      color: var(--ink);
-      border: 2px solid var(--rule);
-      box-shadow: var(--hard-sm);
+      padding: 0.68rem 1.05rem;
+      background: var(--bg-paper);
+      color: var(--ink-obsidian);
+      border: 2px solid var(--border-ink);
+      box-shadow: var(--shadow-chip);
       cursor: pointer;
       transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.14s ease;
     }
 
-    .tactile-btn:hover {
+    .deck-btn:hover {
       background: #ffffff;
     }
 
-    .tactile-btn.active {
-      background: var(--ink);
-      color: var(--bg-canvas);
+    .deck-btn.active {
+      background: var(--ink-obsidian);
+      color: var(--bg-paper);
       transform: translate(3px, 3px);
       box-shadow: none;
     }
 
-    .tactile-btn.lime {
-      background: var(--modern-pop);
+    /* Built-in JS Music Player Widget */
+    .music-deck {
+      background: var(--ink-obsidian);
+      color: var(--bg-paper);
+      border: 2px solid var(--border-ink);
+      box-shadow: var(--shadow-chip);
+      padding: 0.6rem 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      font-family: "Courier New", Courier, monospace;
     }
 
-    .tactile-btn.amber {
-      background: var(--legacy-pop);
+    .music-play-btn {
+      background: var(--modern-chartreuse);
+      color: var(--ink-obsidian);
+      border: 1.5px solid var(--bg-paper);
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.75rem;
+      font-weight: 900;
+      padding: 0.42rem 0.8rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
 
-    /* 4-Card Executable Matrix */
-    .grid-4 {
+    .music-play-btn.playing {
+      background: var(--legacy-amber);
+    }
+
+    .music-select {
+      background: #23202b;
+      color: var(--bg-paper);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.4rem 0.55rem;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 18px;
+      padding: 0 2px;
+    }
+
+    .eq-bars span {
+      width: 3.5px;
+      height: 5px;
+      background: var(--modern-chartreuse);
+      transition: height 0.12s ease;
+    }
+
+    .eq-bars.active span:nth-child(1) { animation: eqBounce 0.52s ease-in-out infinite alternate; }
+    .eq-bars.active span:nth-child(2) { animation: eqBounce 0.38s ease-in-out 0.12s infinite alternate; }
+    .eq-bars.active span:nth-child(3) { animation: eqBounce 0.64s ease-in-out 0.22s infinite alternate; }
+    .eq-bars.active span:nth-child(4) { animation: eqBounce 0.44s ease-in-out 0.08s infinite alternate; }
+
+    @keyframes eqBounce {
+      0% { height: 4px; }
+      100% { height: 18px; }
+    }
+
+    /* 4-Card ZIP Archive Matrix */
+    .release-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 2.1rem;
+      gap: 2.25rem;
     }
 
-    .exe-card {
-      background: var(--surface);
-      border: 2.5px solid var(--rule);
-      box-shadow: var(--hard-lg);
+    .archive-card {
+      background: var(--bg-elevated);
+      border: 3px solid var(--border-ink);
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
-      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
     }
 
-    .exe-card:hover {
-      transform: translate(-4px, -4px);
-      box-shadow: 14px 14px 0px var(--ink);
+    .archive-card:hover {
+      transform: translate(-5px, -5px);
+      box-shadow: var(--shadow-card-hover);
     }
 
-    .exe-card.hidden {
+    .archive-card.hidden {
       display: none;
     }
 
-    .card-top-stripe {
-      padding: 0.68rem 1.35rem;
-      border-bottom: 2.5px solid var(--rule);
+    .card-ribbon {
+      padding: 0.72rem 1.4rem;
+      border-bottom: 3px solid var(--border-ink);
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-family: "Courier New", Courier, monospace;
       font-size: 0.77rem;
-      font-weight: 700;
+      font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.08em;
     }
 
-    .exe-card[data-era="modern"] .card-top-stripe {
-      background: var(--modern-primary);
+    .archive-card[data-era="modern"] .card-ribbon {
+      background: var(--modern-cobalt);
       color: #ffffff;
     }
 
-    .exe-card[data-era="legacy"] .card-top-stripe {
-      background: var(--legacy-primary);
+    .archive-card[data-era="legacy"] .card-ribbon {
+      background: var(--legacy-crimson);
       color: #ffffff;
     }
 
-    .rec-tag {
+    .rec-badge {
       display: none;
       position: absolute;
-      top: -15px;
-      right: 16px;
-      background: var(--modern-pop);
-      color: var(--ink);
-      border: 2px solid var(--rule);
-      box-shadow: var(--hard-sm);
+      top: -16px;
+      right: 18px;
+      background: var(--modern-chartreuse);
+      color: var(--ink-obsidian);
+      border: 2px solid var(--border-ink);
+      box-shadow: var(--shadow-chip);
       font-family: "Courier New", Courier, monospace;
       font-size: 0.72rem;
       font-weight: 900;
-      padding: 0.25rem 0.68rem;
+      padding: 0.28rem 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      z-index: 8;
+      z-index: 10;
     }
 
-    .exe-card.recommended .rec-tag {
+    .archive-card.recommended .rec-badge {
       display: inline-block;
     }
 
-    .card-inner {
-      padding: 1.65rem;
+    .card-body {
+      padding: 1.75rem;
     }
 
-    .card-title-line {
+    .title-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 0.85rem;
-      margin-bottom: 0.75rem;
+      gap: 0.9rem;
+      margin-bottom: 0.8rem;
     }
 
-    .card-inner h2 {
-      font-size: 1.88rem;
+    .card-body h2 {
+      font-size: 1.95rem;
       font-weight: 900;
-      letter-spacing: -0.03em;
-      line-height: 1.04;
+      letter-spacing: -0.035em;
+      line-height: 1.03;
     }
 
-    .pill-tag {
+    .mode-stamp {
       font-family: "Courier New", Courier, monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
+      font-size: 0.73rem;
+      font-weight: 900;
       text-transform: uppercase;
-      padding: 0.26rem 0.6rem;
-      border: 1.5px solid var(--rule);
+      padding: 0.28rem 0.62rem;
+      border: 1.5px solid var(--border-ink);
       white-space: nowrap;
     }
 
-    .exe-card[data-era="modern"] .pill-tag { background: var(--modern-pop); }
-    .exe-card[data-era="legacy"] .pill-tag { background: var(--legacy-pop); }
+    .archive-card[data-era="modern"] .mode-stamp { background: var(--modern-chartreuse); }
+    .archive-card[data-era="legacy"] .mode-stamp { background: var(--legacy-amber); }
 
-    .card-desc {
-      color: var(--ink-sub);
-      font-size: 0.95rem;
-      line-height: 1.55;
-      margin-bottom: 1.35rem;
+    .card-summary {
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      line-height: 1.58;
+      margin-bottom: 1.45rem;
     }
 
-    /* Dynamic File Telemetry Box (Auto-updates from real files in builds/) */
-    .file-spec-box {
-      border: 2px solid var(--rule);
-      background: var(--bg-canvas);
+    /* Automatic Archive Telemetry Table */
+    .telemetry-table {
+      border: 2px solid var(--border-ink);
+      background: var(--bg-paper);
       font-family: "Courier New", Courier, monospace;
-      font-size: 0.8rem;
+      font-size: 0.81rem;
     }
 
-    .spec-row {
+    .t-row {
       display: grid;
       grid-template-columns: 112px 1fr;
-      border-bottom: 1.5px solid var(--rule);
+      border-bottom: 1.5px solid var(--border-ink);
     }
 
-    .spec-row:last-child {
+    .t-row:last-child {
       border-bottom: none;
     }
 
-    .spec-k {
-      padding: 0.5rem 0.7rem;
-      background: var(--surface-inset);
-      border-right: 1.5px solid var(--rule);
-      font-weight: 700;
+    .t-key {
+      padding: 0.55rem 0.75rem;
+      background: var(--bg-recessed);
+      border-right: 1.5px solid var(--border-ink);
+      font-weight: 900;
       text-transform: uppercase;
-      font-size: 0.71rem;
+      font-size: 0.72rem;
       display: flex;
       align-items: center;
     }
 
-    .spec-v {
-      padding: 0.5rem 0.75rem;
+    .t-val {
+      padding: 0.55rem 0.8rem;
       font-weight: 700;
       display: flex;
       justify-content: space-between;
@@ -506,56 +583,37 @@
       flex-wrap: wrap;
     }
 
-    .status-chip {
+    .state-tag {
       font-size: 0.68rem;
-      padding: 0.14rem 0.45rem;
-      border: 1.5px solid var(--rule);
+      padding: 0.16rem 0.48rem;
+      border: 1.5px solid var(--border-ink);
       text-transform: uppercase;
       font-weight: 900;
     }
 
-    .status-chip.live {
-      background: var(--live-badge);
+    .state-tag.detected {
+      background: var(--live-emerald);
       color: #ffffff;
     }
 
-    .status-chip.pending {
-      background: var(--surface);
-      color: var(--ink-sub);
+    .state-tag.waiting {
+      background: var(--bg-elevated);
+      color: var(--ink-muted);
     }
 
-    .small-action {
-      background: var(--surface);
-      border: 1.5px solid var(--rule);
-      font-family: "Courier New", Courier, monospace;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 0.2rem 0.5rem;
-      cursor: pointer;
-      text-transform: uppercase;
+    /* Download Button Footer */
+    .card-actions {
+      padding: 0 1.75rem 1.75rem;
     }
 
-    .small-action:hover {
-      background: var(--ink);
-      color: var(--bg-canvas);
-    }
-
-    /* Bottom Link Row + Download Button */
-    .card-foot {
-      padding: 0 1.65rem 1.65rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .dl-btn {
+    .zip-download-btn {
       display: flex;
       justify-content: space-between;
       align-items: center;
       width: 100%;
-      padding: 1rem 1.25rem;
-      border: 2.5px solid var(--rule);
-      box-shadow: var(--hard-md);
+      padding: 1.05rem 1.3rem;
+      border: 2.5px solid var(--border-ink);
+      box-shadow: var(--shadow-btn);
       text-decoration: none;
       font-family: "Courier New", Courier, monospace;
       font-size: 0.9rem;
@@ -563,41 +621,45 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       cursor: pointer;
-      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
     }
 
-    .dl-btn:active {
+    .zip-download-btn:hover {
+      filter: brightness(1.04);
+    }
+
+    .zip-download-btn:active {
       transform: translate(5px, 5px);
       box-shadow: none;
     }
 
-    .btn-mod-std { background: var(--modern-primary); color: #ffffff; }
-    .btn-mod-port { background: var(--modern-pop); color: var(--ink); }
-    .btn-leg-std { background: var(--legacy-primary); color: #ffffff; }
-    .btn-leg-port { background: var(--legacy-pop); color: var(--ink); }
+    .btn-modern-std { background: var(--modern-cobalt); color: #ffffff; }
+    .btn-modern-port { background: var(--modern-chartreuse); color: var(--ink-obsidian); }
+    .btn-legacy-std { background: var(--legacy-crimson); color: #ffffff; }
+    .btn-legacy-port { background: var(--legacy-amber); color: var(--ink-obsidian); }
 
-    .dl-badge {
+    .zip-pill {
       border: 1.5px solid currentColor;
-      padding: 0.14rem 0.48rem;
+      padding: 0.16rem 0.52rem;
       font-size: 0.75rem;
     }
 
-    /* Toast */
+    /* Toast Notification */
     .toast {
       position: fixed;
       bottom: 1.5rem;
       right: 1.5rem;
-      background: var(--ink);
-      color: var(--modern-pop);
-      border: 2px solid var(--modern-pop);
-      box-shadow: var(--hard-md);
+      background: var(--ink-obsidian);
+      color: var(--modern-chartreuse);
+      border: 2px solid var(--modern-chartreuse);
+      box-shadow: var(--shadow-btn);
       padding: 0.85rem 1.25rem;
       font-family: "Courier New", Courier, monospace;
       font-size: 0.8rem;
-      font-weight: 700;
+      font-weight: 900;
       text-transform: uppercase;
       z-index: 999;
-      transform: translateY(160%);
+      transform: translateY(165%);
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -605,287 +667,292 @@
       transform: translateY(0);
     }
 
-    @media (max-width: 920px) {
-      .hero { grid-template-columns: 1fr; }
-      .hero-main {
+    @media (max-width: 940px) {
+      .hero-panel { grid-template-columns: 1fr; }
+      .hero-left {
         border-right: none;
-        border-bottom: 2.5px solid var(--rule);
+        border-bottom: 3px solid var(--border-ink);
       }
-      .grid-4 { grid-template-columns: 1fr; }
-      .ambient-ring { display: none; }
+      .studio-deck { grid-template-columns: 1fr; }
+      .release-grid { grid-template-columns: 1fr; }
+      .drafting-compass { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <div class="ambient-ring" aria-hidden="true"></div>
+  <div class="drafting-compass" aria-hidden="true"></div>
 
   <div class="topbar">
-    <div class="topbar-side">
-      <span class="pulse-dot">AUTO-BUILD TELEMETRY</span>
-      <span id="liveBuildSummary">SCANNING BUILDS FOLDER...</span>
+    <div class="topbar-cluster">
+      <span class="live-beacon">ARCHIVE TELEMETRY</span>
+      <span id="buildCounter">SCANNING BUILDS/ DIRECTORY...</span>
     </div>
-    <div class="topbar-side">
-      <button class="top-btn" id="rescanBtn" type="button">RESCAN FILES</button>
-      <button class="top-btn" id="soundBtn" type="button">AUDIO: ON</button>
+    <div class="topbar-cluster">
+      <button class="top-control" id="rescanBtn" type="button">RESCAN BUILDS</button>
+      <button class="top-control" id="sfxBtn" type="button">SFX: ON</button>
     </div>
   </div>
 
-  <div class="shell">
+  <div class="container">
 
-    <!-- Masthead + Hardware Radar -->
-    <header class="hero">
-      <div class="hero-main">
+    <!-- Masthead + Host System Radar -->
+    <header class="hero-panel">
+      <div class="hero-left">
         <div>
-          <div class="hero-badges">
-            <span class="h-badge">LIVE FILE WEIGHT DETECTOR</span>
-            <span class="h-badge muted">STANDARD &amp; PORTABLE .EXE</span>
+          <div class="eyebrow-row">
+            <span class="eyebrow-pill">AUTO ZIP WEIGHT DETECTOR</span>
+            <span class="eyebrow-pill sub">STANDARD &amp; PORTABLE .ZIP ARCHIVES</span>
           </div>
           <h1>Project<br>Releases</h1>
-          <p class="hero-copy">
-            Drop your compiled Standard and Portable executables into the <strong>builds/</strong> folder—the page automatically detects each file, measures its exact weight (KB / MB / bytes), and updates the download card automatically.
+          <p class="hero-lead">
+            Upload your Standard and Portable <strong>.zip</strong> archives into the <strong>builds/</strong> folder in your repository—this page automatically detects each ZIP package and displays its exact file weight (KB / MB / bytes).
           </p>
         </div>
 
-        <div class="sim-bar" aria-label="Test OS Detection">
-          <span>TEST OS RADAR:</span>
-          <button class="sim-chip active" data-sim="auto" type="button">AUTO</button>
-          <button class="sim-chip" data-sim="win11" type="button">WIN 10/11</button>
-          <button class="sim-chip" data-sim="win7" type="button">WIN 7</button>
-          <button class="sim-chip" data-sim="otherwin" type="button">WIN 8/XP</button>
-          <button class="sim-chip" data-sim="android" type="button">ANDROID / LINUX MOB</button>
+        <div class="radar-test-strip" aria-label="Test OS Detection">
+          <span>PREVIEW OS RADAR:</span>
+          <button class="sim-pill active" data-sim="auto" type="button">AUTO</button>
+          <button class="sim-pill" data-sim="win11" type="button">WIN 10/11</button>
+          <button class="sim-pill" data-sim="win7" type="button">WIN 7</button>
+          <button class="sim-pill" data-sim="otherwin" type="button">WIN 8/XP</button>
+          <button class="sim-pill" data-sim="android" type="button">ANDROID / LINUX MOB</button>
         </div>
       </div>
 
-      <aside class="radar-box" aria-label="Hardware Compatibility Radar">
+      <aside class="hero-right" aria-label="Host System Compatibility Radar">
         <div>
-          <div class="box-head">
+          <div class="panel-header">
             <span>HOST SYSTEM RADAR</span>
-            <span id="scanStatusText">ACTIVE</span>
+            <span id="radarModeTag">AUTO</span>
           </div>
-          <div class="radar-rows">
+          <div class="telemetry-list">
             <div><span>PLATFORM</span><strong id="osVal">CHECKING...</strong></div>
             <div><span>ARCHITECTURE</span><strong id="archVal">CHECKING...</strong></div>
             <div><span>CPU THREADS</span><strong id="coresVal">CHECKING...</strong></div>
           </div>
         </div>
-        <div class="verdict" id="verdictBox">
+        <div class="verdict-card" id="verdictBox">
           <strong id="verdictTitle">SYSTEM CHECK</strong>
           <span id="verdictMsg">Detecting your operating system...</span>
         </div>
       </aside>
     </header>
 
-    <!-- Controls -->
-    <section class="toolbar" aria-label="Filter Controls">
-      <div class="btn-row">
-        <button class="tactile-btn active" data-filter="all" type="button">ALL BUILDS (04)</button>
-        <button class="tactile-btn" data-filter="modern" type="button">MODERN PC (02)</button>
-        <button class="tactile-btn" data-filter="legacy" type="button">LEGACY EDITION (02)</button>
-        <button class="tactile-btn" data-filter="portable" type="button">PORTABLE ONLY (02)</button>
+    <!-- Controls + Built-in JS Music Player -->
+    <section class="studio-deck" aria-label="Filters and Ambient Music Synthesizer">
+      <div class="filter-cluster">
+        <button class="deck-btn active" data-filter="all" type="button">ALL ARCHIVES (04)</button>
+        <button class="deck-btn" data-filter="modern" type="button">MODERN PC (02)</button>
+        <button class="deck-btn" data-filter="legacy" type="button">LEGACY EDITION (02)</button>
+        <button class="deck-btn" data-filter="portable" type="button">PORTABLE ONLY (02)</button>
       </div>
 
-      <div class="btn-row">
-        <button class="tactile-btn lime" id="pickFileBtn" type="button">PICK LOCAL .EXE TO MEASURE</button>
-        <input type="file" id="manualFileInput" accept=".exe,.zip,.msi,.7z" style="display:none" />
+      <!-- Pure Web Audio JS Music Deck -->
+      <div class="music-deck" aria-label="JavaScript Ambient Music Player">
+        <div class="eq-bars" id="eqBars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <button class="music-play-btn" id="musicToggleBtn" type="button">PLAY MUSIC</button>
+        <select class="music-select" id="musicTrackSelect" aria-label="Select Music Track">
+          <option value="chill">TRACK 01: LO-FI STUDY CHORDS</option>
+          <option value="synth">TRACK 02: ANALOG SYNTH PULSE</option>
+          <option value="ambient">TRACK 03: MIDNIGHT PIANO DRIFT</option>
+        </select>
       </div>
     </section>
 
-    <!-- 4 Executable Cards -->
-    <main class="grid-4" id="cardsGrid">
+    <!-- 4 ZIP Archive Cards -->
+    <main class="release-grid" id="releaseGrid">
 
-      <!-- 1. MODERN STANDARD -->
-      <article class="exe-card" data-era="modern" data-mode="standard" data-file="builds/App-Modern-Setup.exe" id="card-mod-std">
-        <span class="rec-tag">RECOMMENDED FOR YOUR PC</span>
+      <!-- 1. MODERN STANDARD ZIP -->
+      <article class="archive-card" data-era="modern" data-mode="standard" id="card-mod-std">
+        <span class="rec-badge">RECOMMENDED FOR YOUR PC</span>
         <div>
-          <div class="card-top-stripe">
+          <div class="card-ribbon">
             <span>01 // MODERN PC</span>
             <span>WIN 10 / 11</span>
           </div>
-          <div class="card-inner">
-            <div class="card-title-line">
+          <div class="card-body">
+            <div class="title-header">
               <h2>Modern Standard</h2>
-              <span class="pill-tag">STANDARD</span>
+              <span class="mode-stamp">STANDARD .ZIP</span>
             </div>
-            <p class="card-desc">
-              Full installer build for Windows 10 and Windows 11 with Start Menu shortcut and system setup flow.
+            <p class="card-summary">
+              Complete Standard release archive for Windows 10 and Windows 11 with installer package and full resources.
             </p>
-            <div class="file-spec-box">
-              <div class="spec-row">
-                <div class="spec-k">FILE</div>
-                <div class="spec-v">
-                  <span>App-Modern-Setup.exe</span>
-                  <span class="status-chip pending" id="status-mod-std">SCANNING</span>
+            <div class="telemetry-table">
+              <div class="t-row">
+                <div class="t-key">ARCHIVE</div>
+                <div class="t-val">
+                  <span>App-Modern-Standard.zip</span>
+                  <span class="state-tag waiting" id="status-mod-std">SCANNING</span>
                 </div>
               </div>
-              <div class="spec-row">
-                <div class="spec-k">WEIGHT</div>
-                <div class="spec-v">
-                  <span id="weight-mod-std">Detecting size...</span>
-                  <span id="bytes-mod-std" style="color:var(--ink-sub); font-size:0.72rem;"></span>
+              <div class="t-row">
+                <div class="t-key">WEIGHT</div>
+                <div class="t-val">
+                  <span id="weight-mod-std">Checking builds/...</span>
+                  <span id="bytes-mod-std" style="color:var(--ink-muted); font-size:0.72rem;"></span>
                 </div>
               </div>
-              <div class="spec-row">
-                <div class="spec-k">UPDATED</div>
-                <div class="spec-v">
-                  <span id="mod-mod-std">Awaiting file in builds/</span>
-                  <button class="small-action assign-slot" data-slot="mod-std" type="button">ATTACH .EXE</button>
+              <div class="t-row">
+                <div class="t-key">UPDATED</div>
+                <div class="t-val">
+                  <span id="mod-mod-std">Awaiting upload in builds/</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <div class="card-foot">
-          <a href="builds/App-Modern-Setup.exe" class="dl-btn btn-mod-std" id="dl-mod-std" download>
+        <div class="card-actions">
+          <a href="builds/App-Modern-Standard.zip" class="zip-download-btn btn-modern-std" id="dl-mod-std" download>
             <span>DOWNLOAD MODERN STANDARD</span>
-            <span class="dl-badge" id="badge-mod-std">.EXE</span>
+            <span class="zip-pill" id="badge-mod-std">.ZIP</span>
           </a>
         </div>
       </article>
 
-      <!-- 2. MODERN PORTABLE -->
-      <article class="exe-card" data-era="modern" data-mode="portable" data-file="builds/App-Modern-Portable.exe" id="card-mod-port">
-        <span class="rec-tag">ZERO-INSTALL PICK</span>
+      <!-- 2. MODERN PORTABLE ZIP -->
+      <article class="archive-card" data-era="modern" data-mode="portable" id="card-mod-port">
+        <span class="rec-badge">ZERO-INSTALL PICK</span>
         <div>
-          <div class="card-top-stripe">
+          <div class="card-ribbon">
             <span>02 // MODERN PC</span>
             <span>WIN 10 / 11</span>
           </div>
-          <div class="card-inner">
-            <div class="card-title-line">
+          <div class="card-body">
+            <div class="title-header">
               <h2>Modern Portable</h2>
-              <span class="pill-tag">PORTABLE</span>
+              <span class="mode-stamp">PORTABLE .ZIP</span>
             </div>
-            <p class="card-desc">
-              Standalone zero-install executable for Windows 10 and Windows 11. Run from any folder or USB drive.
+            <p class="card-summary">
+              Extract-and-run Portable archive for Windows 10 and Windows 11. Zero installation required from any folder.
             </p>
-            <div class="file-spec-box">
-              <div class="spec-row">
-                <div class="spec-k">FILE</div>
-                <div class="spec-v">
-                  <span>App-Modern-Portable.exe</span>
-                  <span class="status-chip pending" id="status-mod-port">SCANNING</span>
+            <div class="telemetry-table">
+              <div class="t-row">
+                <div class="t-key">ARCHIVE</div>
+                <div class="t-val">
+                  <span>App-Modern-Portable.zip</span>
+                  <span class="state-tag waiting" id="status-mod-port">SCANNING</span>
                 </div>
               </div>
-              <div class="spec-row">
-                <div class="spec-k">WEIGHT</div>
-                <div class="spec-v">
-                  <span id="weight-mod-port">Detecting size...</span>
-                  <span id="bytes-mod-port" style="color:var(--ink-sub); font-size:0.72rem;"></span>
+              <div class="t-row">
+                <div class="t-key">WEIGHT</div>
+                <div class="t-val">
+                  <span id="weight-mod-port">Checking builds/...</span>
+                  <span id="bytes-mod-port" style="color:var(--ink-muted); font-size:0.72rem;"></span>
                 </div>
               </div>
-              <div class="spec-row">
-                <div class="spec-k">UPDATED</div>
-                <div class="spec-v">
-                  <span id="mod-mod-port">Awaiting file in builds/</span>
-                  <button class="small-action assign-slot" data-slot="mod-port" type="button">ATTACH .EXE</button>
+              <div class="t-row">
+                <div class="t-key">UPDATED</div>
+                <div class="t-val">
+                  <span id="mod-mod-port">Awaiting upload in builds/</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <div class="card-foot">
-          <a href="builds/App-Modern-Portable.exe" class="dl-btn btn-mod-port" id="dl-mod-port" download>
+        <div class="card-actions">
+          <a href="builds/App-Modern-Portable.zip" class="zip-download-btn btn-modern-port" id="dl-mod-port" download>
             <span>DOWNLOAD MODERN PORTABLE</span>
-            <span class="dl-badge" id="badge-mod-port">.EXE</span>
+            <span class="zip-pill" id="badge-mod-port">.ZIP</span>
           </a>
         </div>
       </article>
 
-      <!-- 3. LEGACY STANDARD -->
-      <article class="exe-card" data-era="legacy" data-mode="standard" data-file="builds/App-Legacy-Setup.exe" id="card-leg-std">
-        <span class="rec-tag">RECOMMENDED FOR YOUR PC</span>
+      <!-- 3. LEGACY STANDARD ZIP -->
+      <article class="archive-card" data-era="legacy" data-mode="standard" id="card-leg-std">
+        <span class="rec-badge">RECOMMENDED FOR YOUR PC</span>
         <div>
-          <div class="card-top-stripe">
+          <div class="card-ribbon">
             <span>03 // LEGACY EDITION</span>
             <span>WINDOWS 7</span>
           </div>
-          <div class="card-inner">
-            <div class="card-title-line">
+          <div class="card-body">
+            <div class="title-header">
               <h2>Legacy Standard</h2>
-              <span class="pill-tag">STANDARD</span>
+              <span class="mode-stamp">STANDARD .ZIP</span>
             </div>
-            <p class="card-desc">
-              Standard installer built specifically for Windows 7 machines with classic runtime compatibility.
+            <p class="card-summary">
+              Standard release archive built specifically for Windows 7 systems with classic runtime support.
             </p>
-            <div class="file-spec-box">
-              <div class="spec-row">
-                <div class="spec-k">FILE</div>
-                <div class="spec-v">
-                  <span>App-Legacy-Setup.exe</span>
-                  <span class="status-chip pending" id="status-leg-std">SCANNING</span>
+            <div class="telemetry-table">
+              <div class="t-row">
+                <div class="t-key">ARCHIVE</div>
+                <div class="t-val">
+                  <span>App-Legacy-Standard.zip</span>
+                  <span class="state-tag waiting" id="status-leg-std">SCANNING</span>
                 </div>
               </div>
-              <div class="spec-row">
-                <div class="spec-k">WEIGHT</div>
-                <div class="spec-v">
-                  <span id="weight-leg-std">Detecting size...</span>
-                  <span id="bytes-leg-std" style="color:var(--ink-sub); font-size:0.72rem;"></span>
+              <div class="t-row">
+                <div class="t-key">WEIGHT</div>
+                <div class="t-val">
+                  <span id="weight-leg-std">Checking builds/...</span>
+                  <span id="bytes-leg-std" style="color:var(--ink-muted); font-size:0.72rem;"></span>
                 </div>
               </div>
-              <div class="spec-row">
-                <div class="spec-k">UPDATED</div>
-                <div class="spec-v">
-                  <span id="mod-leg-std">Awaiting file in builds/</span>
-                  <button class="small-action assign-slot" data-slot="leg-std" type="button">ATTACH .EXE</button>
+              <div class="t-row">
+                <div class="t-key">UPDATED</div>
+                <div class="t-val">
+                  <span id="mod-leg-std">Awaiting upload in builds/</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <div class="card-foot">
-          <a href="builds/App-Legacy-Setup.exe" class="dl-btn btn-leg-std" id="dl-leg-std" download>
+        <div class="card-actions">
+          <a href="builds/App-Legacy-Standard.zip" class="zip-download-btn btn-legacy-std" id="dl-leg-std" download>
             <span>DOWNLOAD LEGACY STANDARD</span>
-            <span class="dl-badge" id="badge-leg-std">.EXE</span>
+            <span class="zip-pill" id="badge-leg-std">.ZIP</span>
           </a>
         </div>
       </article>
 
-      <!-- 4. LEGACY PORTABLE -->
-      <article class="exe-card" data-era="legacy" data-mode="portable" data-file="builds/App-Legacy-Portable.exe" id="card-leg-port">
-        <span class="rec-tag">ZERO-INSTALL PICK</span>
+      <!-- 4. LEGACY PORTABLE ZIP -->
+      <article class="archive-card" data-era="legacy" data-mode="portable" id="card-leg-port">
+        <span class="rec-badge">ZERO-INSTALL PICK</span>
         <div>
-          <div class="card-top-stripe">
+          <div class="card-ribbon">
             <span>04 // LEGACY EDITION</span>
             <span>WINDOWS 7</span>
           </div>
-          <div class="card-inner">
-            <div class="card-title-line">
+          <div class="card-body">
+            <div class="title-header">
               <h2>Legacy Portable</h2>
-              <span class="pill-tag">PORTABLE</span>
+              <span class="mode-stamp">PORTABLE .ZIP</span>
             </div>
-            <p class="card-desc">
-              Compact standalone executable for Windows 7. Zero installation required and ready to run immediately.
+            <p class="card-summary">
+              Lightweight Portable ZIP package for Windows 7. Extract anywhere and launch immediately without setup.
             </p>
-            <div class="file-spec-box">
-              <div class="spec-row">
-                <div class="spec-k">FILE</div>
-                <div class="spec-v">
-                  <span>App-Legacy-Portable.exe</span>
-                  <span class="status-chip pending" id="status-leg-port">SCANNING</span>
+            <div class="telemetry-table">
+              <div class="t-row">
+                <div class="t-key">ARCHIVE</div>
+                <div class="t-val">
+                  <span>App-Legacy-Portable.zip</span>
+                  <span class="state-tag waiting" id="status-leg-port">SCANNING</span>
                 </div>
               </div>
-              <div class="spec-row">
-                <div class="spec-k">WEIGHT</div>
-                <div class="spec-v">
-                  <span id="weight-leg-port">Detecting size...</span>
-                  <span id="bytes-leg-port" style="color:var(--ink-sub); font-size:0.72rem;"></span>
+              <div class="t-row">
+                <div class="t-key">WEIGHT</div>
+                <div class="t-val">
+                  <span id="weight-leg-port">Checking builds/...</span>
+                  <span id="bytes-leg-port" style="color:var(--ink-muted); font-size:0.72rem;"></span>
                 </div>
               </div>
-              <div class="spec-row">
-                <div class="spec-k">UPDATED</div>
-                <div class="spec-v">
-                  <span id="mod-leg-port">Awaiting file in builds/</span>
-                  <button class="small-action assign-slot" data-slot="leg-port" type="button">ATTACH .EXE</button>
+              <div class="t-row">
+                <div class="t-key">UPDATED</div>
+                <div class="t-val">
+                  <span id="mod-leg-port">Awaiting upload in builds/</span>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <div class="card-foot">
-          <a href="builds/App-Legacy-Portable.exe" class="dl-btn btn-leg-port" id="dl-leg-port" download>
+        <div class="card-actions">
+          <a href="builds/App-Legacy-Portable.zip" class="zip-download-btn btn-legacy-port" id="dl-leg-port" download>
             <span>DOWNLOAD LEGACY PORTABLE</span>
-            <span class="dl-badge" id="badge-leg-port">.EXE</span>
+            <span class="zip-pill" id="badge-leg-port">.ZIP</span>
           </a>
         </div>
       </article>
@@ -897,20 +964,30 @@
 
   <script>
     (function () {
-      /* Tactile Click Synth */
-      let soundOn = true;
-      let ctx = null;
-      function clickSound(freq = 560, dur = 0.032) {
-        if (!soundOn) return;
+      /* Shared Web Audio Context for UI SFX & Built-in JS Music Player */
+      let audioCtx = null;
+      let sfxEnabled = true;
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      }
+
+      function playClickSfx(freq = 560, dur = 0.032) {
+        if (!sfxEnabled) return;
         try {
-          if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-          if (ctx.state === "suspended") ctx.resume();
+          const ctx = ensureAudio();
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = "triangle";
           osc.frequency.setValueAtTime(freq, ctx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(110, ctx.currentTime + dur);
-          gain.gain.setValueAtTime(0.13, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(115, ctx.currentTime + dur);
+          gain.gain.setValueAtTime(0.11, ctx.currentTime);
           gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
           osc.connect(gain);
           gain.connect(ctx.destination);
@@ -919,25 +996,139 @@
         } catch (e) {}
       }
 
-      const soundBtn = document.getElementById("soundBtn");
-      soundBtn.addEventListener("click", () => {
-        soundOn = !soundOn;
-        soundBtn.textContent = soundOn ? "AUDIO: ON" : "AUDIO: OFF";
-        if (soundOn) clickSound(780, 0.035);
+      const sfxBtn = document.getElementById("sfxBtn");
+      sfxBtn.addEventListener("click", () => {
+        sfxEnabled = !sfxEnabled;
+        sfxBtn.textContent = sfxEnabled ? "SFX: ON" : "SFX: OFF";
+        if (sfxEnabled) playClickSfx(760, 0.035);
       });
 
+      /* Pure JS Ambient Music Synthesizer (Zero External MP3 Dependencies) */
+      let musicPlaying = false;
+      let musicTimer = null;
+      let stepIndex = 0;
+
+      const tracks = {
+        chill: {
+          tempoMs: 520,
+          wave: "triangle",
+          chords: [
+            [261.63, 329.63, 392.00, 493.88], // Cmaj7
+            [220.00, 261.63, 329.63, 392.00], // Am7
+            [174.61, 220.00, 261.63, 349.23], // Fmaj7
+            [196.00, 246.94, 293.66, 392.00]  // G6
+          ]
+        },
+        synth: {
+          tempoMs: 260,
+          wave: "sawtooth",
+          chords: [
+            [130.81, 261.63, 392.00],
+            [146.83, 293.66, 440.00],
+            [164.81, 329.63, 493.88],
+            [146.83, 293.66, 440.00]
+          ]
+        },
+        ambient: {
+          tempoMs: 680,
+          wave: "sine",
+          chords: [
+            [293.66, 369.99, 440.00, 587.33], // Dmaj
+            [246.94, 293.66, 369.99, 493.88], // Bm
+            [196.00, 246.94, 369.99, 440.00], // Gmaj7
+            [220.00, 277.18, 329.63, 440.00]  // A
+          ]
+        }
+      };
+
+      function triggerMusicStep() {
+        if (!musicPlaying) return;
+        const ctx = ensureAudio();
+        const trackKey = document.getElementById("musicTrackSelect").value;
+        const track = tracks[trackKey] || tracks.chill;
+        const chord = track.chords[Math.floor(stepIndex / 4) % track.chords.length];
+        const noteFreq = chord[stepIndex % chord.length];
+
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const gain = ctx.createGain();
+
+        osc.type = track.wave;
+        osc.frequency.setValueAtTime(noteFreq, now);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(trackKey === "synth" ? 950 : 1200, now);
+
+        const release = (track.tempoMs / 1000) * 1.45;
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.055, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + release);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + release + 0.02);
+
+        stepIndex++;
+        musicTimer = setTimeout(triggerMusicStep, track.tempoMs);
+      }
+
+      const musicToggleBtn = document.getElementById("musicToggleBtn");
+      const eqBars = document.getElementById("eqBars");
+
+      function startMusic() {
+        ensureAudio();
+        musicPlaying = true;
+        musicToggleBtn.textContent = "PAUSE MUSIC";
+        musicToggleBtn.classList.add("playing");
+        eqBars.classList.add("active");
+        clearTimeout(musicTimer);
+        triggerMusicStep();
+      }
+
+      function stopMusic() {
+        musicPlaying = false;
+        clearTimeout(musicTimer);
+        musicToggleBtn.textContent = "PLAY MUSIC";
+        musicToggleBtn.classList.remove("playing");
+        eqBars.classList.remove("active");
+      }
+
+      musicToggleBtn.addEventListener("click", () => {
+        if (musicPlaying) {
+          stopMusic();
+          notify("MUSIC PAUSED");
+        } else {
+          startMusic();
+          notify("PLAYING JS SYNTH AUDIO");
+        }
+      });
+
+      document.getElementById("musicTrackSelect").addEventListener("change", () => {
+        stepIndex = 0;
+        if (musicPlaying) {
+          clearTimeout(musicTimer);
+          triggerMusicStep();
+        }
+        notify("SWITCHED AUDIO TRACK");
+      });
+
+      /* Toast Helper */
       const toast = document.getElementById("toast");
-      let toastTimer = null;
+      let toastTimeout = null;
       function notify(msg) {
         toast.textContent = msg;
         toast.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => toast.classList.remove("show"), 2500);
       }
 
-      /* Byte Formatter: KB / MB / GB + Exact Bytes */
+      /* Format Weight in KB / MB / GB + Bytes */
       function formatWeight(bytes) {
-        if (typeof bytes !== "number" || isNaN(bytes) || bytes < 0) return "Not in builds/ yet";
+        if (typeof bytes !== "number" || isNaN(bytes) || bytes < 0) return "Awaiting builds/ upload";
         if (bytes < 1024) return `${bytes} B`;
         const kb = bytes / 1024;
         if (kb < 1024) return `${kb.toFixed(2)} KB`;
@@ -946,42 +1137,40 @@
         return `${(mb / 1024).toFixed(2)} GB`;
       }
 
-      const slots = [
-        { id: "mod-std", defaultPath: "builds/App-Modern-Setup.exe" },
-        { id: "mod-port", defaultPath: "builds/App-Modern-Portable.exe" },
-        { id: "leg-std", defaultPath: "builds/App-Legacy-Setup.exe" },
-        { id: "leg-port", defaultPath: "builds/App-Legacy-Portable.exe" }
+      const zipSlots = [
+        { id: "mod-std" },
+        { id: "mod-port" },
+        { id: "leg-std" },
+        { id: "leg-port" }
       ];
 
-      /* Automatically detect real files placed in builds/ via HEAD/Range requests */
+      /* Automatically detect uploaded ZIP files in builds/ */
       async function scanBuildsFolder() {
-        let detectedCount = 0;
+        let detected = 0;
 
-        for (const s of slots) {
-          const statusEl = document.getElementById(`status-${s.id}`);
-          const weightEl = document.getElementById(`weight-${s.id}`);
-          const bytesEl = document.getElementById(`bytes-${s.id}`);
-          const modEl = document.getElementById(`mod-${s.id}`);
-          const badgeEl = document.getElementById(`badge-${s.id}`);
-          const dlEl = document.getElementById(`dl-${s.id}`);
+        for (const slot of zipSlots) {
+          const statusEl = document.getElementById(`status-${slot.id}`);
+          const weightEl = document.getElementById(`weight-${slot.id}`);
+          const bytesEl = document.getElementById(`bytes-${slot.id}`);
+          const modEl = document.getElementById(`mod-${slot.id}`);
+          const badgeEl = document.getElementById(`badge-${slot.id}`);
+          const dlEl = document.getElementById(`dl-${slot.id}`);
 
           const url = dlEl.getAttribute("href");
-          let foundSize = null;
-          let lastMod = null;
+          let fileSize = null;
+          let lastModified = null;
 
           try {
             const headRes = await fetch(url, { method: "HEAD", cache: "no-store" });
             if (headRes.ok) {
               const len = headRes.headers.get("content-length");
               const lm = headRes.headers.get("last-modified");
-              if (len && !isNaN(Number(len))) {
-                foundSize = Number(len);
-              }
-              if (lm) lastMod = lm;
+              if (len && !isNaN(Number(len))) fileSize = Number(len);
+              if (lm) lastModified = lm;
             }
           } catch (e) {}
 
-          if (foundSize === null && location.protocol !== "file:") {
+          if (fileSize === null && location.protocol !== "file:") {
             try {
               const rangeRes = await fetch(url, {
                 headers: { Range: "bytes=0-0" },
@@ -991,94 +1180,46 @@
                 const cr = rangeRes.headers.get("content-range");
                 if (cr && cr.includes("/")) {
                   const total = Number(cr.split("/")[1]);
-                  if (!isNaN(total)) foundSize = total;
+                  if (!isNaN(total)) fileSize = total;
                 }
                 const lm = rangeRes.headers.get("last-modified");
-                if (lm) lastMod = lm;
+                if (lm) lastModified = lm;
               }
             } catch (e) {}
           }
 
-          if (foundSize !== null) {
-            detectedCount++;
-            const formatted = formatWeight(foundSize);
+          if (fileSize !== null) {
+            detected++;
+            const formatted = formatWeight(fileSize);
             statusEl.textContent = "DETECTED";
-            statusEl.className = "status-chip live";
+            statusEl.className = "state-tag detected";
             weightEl.textContent = formatted;
-            bytesEl.textContent = `(${foundSize.toLocaleString()} bytes)`;
+            bytesEl.textContent = `(${fileSize.toLocaleString()} bytes)`;
             badgeEl.textContent = formatted;
-            modEl.textContent = lastMod ? new Date(lastMod).toLocaleDateString() : "Ready in builds/";
+            modEl.textContent = lastModified ? new Date(lastModified).toLocaleDateString() : "Ready in builds/";
           } else {
-            statusEl.textContent = "AWAITING FILE";
-            statusEl.className = "status-chip pending";
-            weightEl.textContent = "Drop .exe in builds/";
+            statusEl.textContent = "AWAITING .ZIP";
+            statusEl.className = "state-tag waiting";
+            weightEl.textContent = "Upload .zip to builds/";
             bytesEl.textContent = "";
-            badgeEl.textContent = ".EXE";
+            badgeEl.textContent = ".ZIP";
+            modEl.textContent = "Awaiting upload in builds/";
           }
         }
 
-        document.getElementById("liveBuildSummary").textContent =
-          `DETECTED ${detectedCount} / 4 BINARIES`;
+        document.getElementById("buildCounter").textContent =
+          `DETECTED ${detected} / 4 .ZIP ARCHIVES`;
       }
 
       scanBuildsFolder();
 
       document.getElementById("rescanBtn").addEventListener("click", () => {
-        clickSound(660, 0.03);
+        playClickSfx(650, 0.03);
         scanBuildsFolder();
-        notify("RESCANNED BUILDS DIRECTORY");
+        notify("RESCANNED BUILDS/ DIRECTORY");
       });
 
-      /* Attach any local .exe file directly from disk to measure weight & enable instant download */
-      let activeAssignSlot = null;
-      const fileInput = document.getElementById("manualFileInput");
-
-      document.getElementById("pickFileBtn").addEventListener("click", () => {
-        clickSound(620, 0.03);
-        activeAssignSlot = null;
-        fileInput.click();
-      });
-
-      document.querySelectorAll(".assign-slot").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          clickSound(620, 0.03);
-          activeAssignSlot = btn.getAttribute("data-slot");
-          fileInput.click();
-        });
-      });
-
-      fileInput.addEventListener("change", (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-
-        let targetSlot = activeAssignSlot;
-        if (!targetSlot) {
-          const n = file.name.toLowerCase();
-          if (n.includes("legacy") && n.includes("port")) targetSlot = "leg-port";
-          else if (n.includes("legacy")) targetSlot = "leg-std";
-          else if (n.includes("port")) targetSlot = "mod-port";
-          else targetSlot = "mod-std";
-        }
-
-        const formatted = formatWeight(file.size);
-        const blobUrl = URL.createObjectURL(file);
-
-        document.getElementById(`status-${targetSlot}`).textContent = "LOADED";
-        document.getElementById(`status-${targetSlot}`).className = "status-chip live";
-        document.getElementById(`weight-${targetSlot}`).textContent = formatted;
-        document.getElementById(`bytes-${targetSlot}`).textContent = `(${file.size.toLocaleString()} bytes)`;
-        document.getElementById(`mod-${targetSlot}`).textContent = file.name;
-        document.getElementById(`badge-${targetSlot}`).textContent = formatted;
-
-        const dlLink = document.getElementById(`dl-${targetSlot}`);
-        dlLink.href = blobUrl;
-        dlLink.setAttribute("download", file.name);
-
-        notify(`MEASURED ${file.name} -> ${formatted}`);
-        fileInput.value = "";
-      });
-
-      /* OS & Ecosystem Detection Rules (Windows 7 -> Legacy, Windows 10/11 -> Modern, Linux Mobile -> Android) */
+      /* OS & Ecosystem Detection Rules */
       function runSystemRadar(mode = "auto") {
         const ua = navigator.userAgent || "";
         const plat = navigator.platform || "";
@@ -1088,9 +1229,9 @@
         const verdictBox = document.getElementById("verdictBox");
         const verdictTitle = document.getElementById("verdictTitle");
         const verdictMsg = document.getElementById("verdictMsg");
-        const scanStatusText = document.getElementById("scanStatusText");
+        const radarModeTag = document.getElementById("radarModeTag");
 
-        document.querySelectorAll(".exe-card").forEach((c) => c.classList.remove("recommended"));
+        document.querySelectorAll(".archive-card").forEach((c) => c.classList.remove("recommended"));
         verdictBox.classList.remove("warn");
 
         let osKind = "other";
@@ -1098,7 +1239,7 @@
         let archText = /Win64|x64|WOW64|x86_64/i.test(ua + " " + plat) ? "X86_64 (64-BIT)" : "X86 / MOBILE";
 
         if (mode === "auto") {
-          scanStatusText.textContent = "AUTO";
+          radarModeTag.textContent = "AUTO";
           const isLinux = /Linux/i.test(ua) || /Linux/i.test(plat);
           const isAndroid =
             /Android/i.test(ua) ||
@@ -1133,7 +1274,7 @@
             else if (/iPhone|iPad|iPod/i.test(ua)) osText = "IOS";
           }
         } else {
-          scanStatusText.textContent = "PREVIEW";
+          radarModeTag.textContent = "PREVIEW";
           if (mode === "win11") {
             osKind = "modern";
             osText = "WINDOWS 10 / 11";
@@ -1178,36 +1319,36 @@
 
       runSystemRadar("auto");
 
-      document.querySelectorAll(".sim-chip").forEach((chip) => {
+      document.querySelectorAll(".sim-pill").forEach((chip) => {
         chip.addEventListener("click", () => {
-          clickSound(620, 0.03);
-          document.querySelectorAll(".sim-chip").forEach((c) => c.classList.remove("active"));
+          playClickSfx(620, 0.03);
+          document.querySelectorAll(".sim-pill").forEach((c) => c.classList.remove("active"));
           chip.classList.add("active");
           runSystemRadar(chip.getAttribute("data-sim"));
         });
       });
 
       /* Filter Buttons */
-      const filterBtns = document.querySelectorAll(".tactile-btn[data-filter]");
-      const exeCards = document.querySelectorAll(".exe-card");
+      const filterBtns = document.querySelectorAll(".deck-btn[data-filter]");
+      const cards = document.querySelectorAll(".archive-card");
 
       filterBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
-          clickSound(550, 0.032);
+          playClickSfx(550, 0.032);
           filterBtns.forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           const f = btn.getAttribute("data-filter");
-          exeCards.forEach((card) => {
+          cards.forEach((card) => {
             const match = f === "all" || card.getAttribute("data-era") === f || card.getAttribute("data-mode") === f;
             card.classList.toggle("hidden", !match);
           });
         });
       });
 
-      document.querySelectorAll(".dl-btn").forEach((link) => {
+      document.querySelectorAll(".zip-download-btn").forEach((link) => {
         link.addEventListener("click", () => {
-          clickSound(320, 0.055);
-          notify(`STARTING DOWNLOAD: ${link.getAttribute("download") || link.getAttribute("href")}`);
+          playClickSfx(320, 0.055);
+          notify(`DOWNLOADING ARCHIVE: ${link.getAttribute("href")}`);
         });
       });
     })();
