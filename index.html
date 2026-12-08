@@ -3,38 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RELEASE STUDIO // CINEMATIC ARCHIVE SUITE</title>
+  <title>RELEASE STUDIO // KINETIC MONOGRAPH &amp; SYNTH</title>
   <style>
     :root {
-      /* Deep Obsidian Glass & Velvet Studio Palette */
-      --bg-void: #07080c;
-      --bg-deep: #0d1018;
-      --glass-card: rgba(18, 22, 34, 0.72);
-      --glass-card-hover: rgba(24, 30, 46, 0.88);
-      --glass-inset: rgba(9, 11, 18, 0.65);
-      --border-subtle: rgba(255, 255, 255, 0.10);
-      --border-bright: rgba(255, 255, 255, 0.22);
+      /* Unmistakable Tactile Industrial-Editorial Palette (Zero Generic SaaS Purple/Glass) */
+      --bg: #111215;
+      --paper: #f6f2e9;
+      --paper-2: #eae3d2;
+      --ink: #111215;
+      --ink-soft: #4a4d57;
+      --ink-light: #f6f2e9;
+      --muted-light: #a2a6b2;
 
-      --text-primary: #f4f5f8;
-      --text-secondary: #9aa2b8;
-      --text-muted: #656e85;
+      /* Bold Signature Accents */
+      --acid: #d9ff3d;       /* Electric Chartreuse-Lime */
+      --vermilion: #ff3b1d;  /* High-Voltage Vermilion */
+      --cobalt: #2347ff;     /* Hyper Cobalt */
+      --gold: #ffb800;       /* Warm Industrial Gold */
+      --mint: #00c98d;       /* Crisp Signal Mint */
 
-      /* High-Craft Jewel & Editorial Accents (Zero Cliché Cyan) */
-      --modern-accent: #6366f1;     /* Electric Indigo */
-      --modern-glow: rgba(99, 102, 241, 0.35);
-      --modern-soft: rgba(99, 102, 241, 0.14);
-
-      --legacy-accent: #f59e0b;     /* Warm Molten Amber */
-      --legacy-glow: rgba(245, 158, 11, 0.35);
-      --legacy-soft: rgba(245, 158, 11, 0.14);
-
-      --emerald-live: #10b981;
-      --rose-warn: #f43f5e;
-
-      --radius-xl: 24px;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --radius-pill: 999px;
+      --border-heavy: 3px solid var(--ink);
+      --border-light: 1.5px solid rgba(246, 242, 233, 0.16);
+      --shadow-hard: 8px 8px 0px var(--acid);
+      --shadow-ink: 7px 7px 0px var(--ink);
+      --shadow-btn: 4px 4px 0px var(--ink);
     }
 
     * {
@@ -48,1054 +40,994 @@
     }
 
     body {
-      background-color: var(--bg-void);
-      color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink-light);
+      font-family: "Arial Black", "Helvetica Neue", Helvetica, Arial, sans-serif;
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
     }
 
-    /* Cinematic Ambient Aurora Mesh + Fine Architectural Grid */
-    .aurora-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.16), transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(245, 158, 11, 0.12), transparent 42%),
-        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.10), transparent 50%);
+    body, p, span, div, select, button, a {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     }
 
-    .aurora-orb-1, .aurora-orb-2 {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.45;
-      animation: floatOrb 18s ease-in-out infinite alternate;
+    h1, h2, .brand-mark, .stamp-badge, .cta-btn, .filter-pill, .synth-play {
+      font-family: "Arial Black", "Helvetica Neue", Helvetica, Arial, sans-serif;
     }
 
-    .aurora-orb-1 {
-      width: 520px;
-      height: 520px;
-      background: radial-gradient(circle, #4f46e5, transparent 70%);
-      top: -140px;
-      left: -100px;
-    }
-
-    .aurora-orb-2 {
-      width: 480px;
-      height: 480px;
-      background: radial-gradient(circle, #d97706, transparent 70%);
-      bottom: -160px;
-      right: -80px;
-      animation-delay: -9s;
-    }
-
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(45px, 35px) scale(1.12); }
-    }
-
-    .grid-overlay {
+    /* Kinetic Diagonal Drafting Lines Background */
+    .kinetic-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 64px 64px;
-      mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
-      -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+        repeating-linear-gradient(
+          -45deg,
+          rgba(246, 242, 233, 0.025) 0px,
+          rgba(246, 242, 233, 0.025) 2px,
+          transparent 2px,
+          transparent 28px
+        );
     }
 
-    /* Top Frosted Navigation & Telemetry Pill */
-    .navbar {
+    /* Top Marquee Ticker Strip */
+    .marquee-bar {
       position: sticky;
       top: 0;
-      z-index: 100;
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      background: rgba(7, 8, 12, 0.72);
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 0.85rem 1.75rem;
+      z-index: 120;
+      background: var(--acid);
+      color: var(--ink);
+      border-bottom: 3px solid var(--ink);
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-    }
-
-    .nav-left, .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
+      padding: 0.55rem 1.25rem;
       flex-wrap: wrap;
     }
 
-    .status-pill-live {
+    .marquee-left, .marquee-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .live-chip {
+      background: var(--ink);
+      color: var(--acid);
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 0.24rem 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: #6ee7b7;
-      padding: 0.34rem 0.85rem;
-      border-radius: var(--radius-pill);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
+      gap: 0.4rem;
+    }
+
+    .live-chip::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--vermilion);
+      display: inline-block;
+      animation: blinkFast 0.9s steps(2, start) infinite;
+    }
+
+    @keyframes blinkFast {
+      to { visibility: hidden; }
+    }
+
+    .counter-readout {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.76rem;
+      font-weight: 900;
       text-transform: uppercase;
-    }
-
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--emerald-live);
-      box-shadow: 0 0 10px var(--emerald-live);
-      animation: pulseGlow 1.8s ease-in-out infinite;
-    }
-
-    @keyframes pulseGlow {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.8); }
-    }
-
-    .build-counter-text {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      font-weight: 600;
-      letter-spacing: 0.03em;
-    }
-
-    .nav-btn {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
-      padding: 0.42rem 0.9rem;
-      border-radius: var(--radius-pill);
-      font-size: 0.74rem;
-      font-weight: 600;
       letter-spacing: 0.04em;
+    }
+
+    .top-action-btn {
+      background: var(--paper);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0px var(--ink);
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 0.26rem 0.68rem;
       text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: transform 0.08s ease, background 0.12s ease;
     }
 
-    .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
-      border-color: var(--border-bright);
-      transform: translateY(-1px);
+    .top-action-btn:hover {
+      background: #ffffff;
     }
 
-    /* Main Container */
-    .main-wrap {
+    .top-action-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    /* Main Layout */
+    .container {
       position: relative;
       z-index: 1;
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 2.5rem 1.5rem 5rem;
+      padding: 2.25rem 1.4rem 5rem;
     }
 
-    /* Hero Glass Bento Section */
-    .hero-bento {
+    /* Asymmetric Split Hero: Massive Acid-Framed Title + Dark Radar Console */
+    .hero-split {
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 1.5rem;
-      margin-bottom: 1.75rem;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.8rem;
+      margin-bottom: 2.1rem;
+      align-items: stretch;
     }
 
-    .glass-panel {
-      background: var(--glass-card);
-      backdrop-filter: blur(24px) saturate(150%);
-      -webkit-backdrop-filter: blur(24px) saturate(150%);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-xl);
-      box-shadow:
-        0 24px 48px -12px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+    .poster-block {
+      background: var(--paper);
+      color: var(--ink);
+      border: var(--border-heavy);
+      box-shadow: var(--shadow-hard);
       padding: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       position: relative;
-      overflow: hidden;
     }
 
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(245, 158, 11, 0.16));
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #e0e7ff;
-      padding: 0.35rem 0.9rem;
-      border-radius: var(--radius-pill);
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .stamp-badge {
+      font-size: 0.7rem;
       text-transform: uppercase;
-      margin-bottom: 1.25rem;
+      letter-spacing: 0.08em;
+      padding: 0.3rem 0.72rem;
+      border: 2px solid var(--ink);
+      background: var(--acid);
+      color: var(--ink);
+    }
+
+    .stamp-badge.alt {
+      background: var(--vermilion);
+      color: #ffffff;
     }
 
     h1 {
-      font-size: clamp(2.6rem, 5.2vw, 4.4rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.02;
-      margin-bottom: 1rem;
-      background: linear-gradient(180deg, #ffffff 20%, #a5b4fc 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-size: clamp(3rem, 6.2vw, 5.1rem);
+      line-height: 0.87;
+      letter-spacing: -0.055em;
+      text-transform: uppercase;
+      margin-bottom: 1.1rem;
+      color: var(--ink);
     }
 
-    .hero-subtitle {
-      color: var(--text-secondary);
-      font-size: 1.02rem;
-      line-height: 1.62;
+    h1 .stroke-word {
+      color: transparent;
+      -webkit-text-stroke: 2.5px var(--ink);
+      display: block;
+    }
+
+    .poster-copy {
+      font-size: 1rem;
+      line-height: 1.56;
+      color: var(--ink-soft);
       max-width: 54ch;
-      margin-bottom: 1.75rem;
+      font-weight: 500;
     }
 
-    .hero-subtitle strong {
-      color: var(--text-primary);
-      font-weight: 600;
+    .poster-copy strong {
+      color: var(--ink);
+      background: rgba(217, 255, 61, 0.55);
+      padding: 0.05rem 0.25rem;
     }
 
-    /* OS Radar Simulation Bar */
-    .os-test-bar {
+    /* OS Radar Preview Buttons */
+    .radar-switcher {
+      margin-top: 1.65rem;
+      padding-top: 1.1rem;
+      border-top: 2px dashed rgba(17, 18, 21, 0.25);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 0.45rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border-subtle);
     }
 
-    .os-test-label {
+    .switcher-title {
+      font-family: "Courier New", Courier, monospace;
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-right: 0.35rem;
+      color: var(--ink-soft);
+      margin-right: 0.2rem;
     }
 
-    .os-chip {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text-secondary);
-      border: 1px solid var(--border-subtle);
-      padding: 0.34rem 0.75rem;
-      border-radius: var(--radius-pill);
-      font-size: 0.72rem;
-      font-weight: 600;
+    .os-btn {
+      background: var(--paper-2);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 0.26rem 0.62rem;
+      text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.1s ease;
     }
 
-    .os-chip:hover {
-      background: rgba(255, 255, 255, 0.10);
-      color: var(--text-primary);
+    .os-btn:hover {
+      background: var(--acid);
     }
 
-    .os-chip.active {
-      background: var(--text-primary);
-      color: var(--bg-void);
-      border-color: var(--text-primary);
-      box-shadow: 0 4px 14px rgba(255, 255, 255, 0.2);
+    .os-btn.active {
+      background: var(--ink);
+      color: var(--acid);
     }
 
-    /* Right Panel: System Radar */
-    .radar-panel {
+    /* Right Column: Host Radar Box */
+    .radar-box {
+      background: #171920;
+      border: 2px solid rgba(246, 242, 233, 0.22);
+      box-shadow: 8px 8px 0px var(--cobalt);
+      padding: 2rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.25rem;
+      gap: 1.2rem;
     }
 
-    .radar-top-head {
+    .radar-heading {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--acid);
+      border-bottom: 1.5px solid rgba(246, 242, 233, 0.16);
+      padding-bottom: 0.55rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+    }
+
+    .radar-mode-pill {
+      background: var(--cobalt);
+      color: #ffffff;
+      padding: 0.16rem 0.55rem;
+      font-size: 0.68rem;
+    }
+
+    .radar-list {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.84rem;
+      margin-top: 0.85rem;
+    }
+
+    .radar-list div {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.45rem 0;
+      border-bottom: 1px dashed rgba(246, 242, 233, 0.14);
+    }
+
+    .radar-list span {
+      color: var(--muted-light);
+    }
+
+    .radar-list strong {
+      color: var(--ink-light);
+    }
+
+    .verdict-card {
+      background: var(--paper);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--acid);
+      padding: 1rem 1.1rem;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.81rem;
+      line-height: 1.5;
+    }
+
+    .verdict-card strong {
+      display: block;
       font-size: 0.75rem;
-      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--text-secondary);
-      padding-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border-subtle);
+      color: var(--cobalt);
+      margin-bottom: 0.25rem;
     }
 
-    .radar-badge-mode {
-      background: rgba(255, 255, 255, 0.08);
-      padding: 0.2rem 0.6rem;
-      border-radius: var(--radius-pill);
-      font-size: 0.68rem;
-      color: var(--text-primary);
+    .verdict-card.warn {
+      box-shadow: 4px 4px 0px var(--vermilion);
     }
 
-    .radar-metrics {
+    .verdict-card.warn strong {
+      color: var(--vermilion);
+    }
+
+    /* Filter Bar + 10-Track Analog-Style Synth Deck */
+    .control-deck {
+      background: #171920;
+      border: 2px solid rgba(246, 242, 233, 0.2);
+      padding: 1.15rem 1.35rem;
+      margin-bottom: 2.2rem;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 1.05rem;
     }
 
-    .metric-line {
+    .filter-strip {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--glass-inset);
-      border: 1px solid var(--border-subtle);
-      padding: 0.6rem 0.9rem;
-      border-radius: var(--radius-md);
-      font-size: 0.82rem;
+      flex-wrap: wrap;
+      gap: 0.6rem;
     }
 
-    .metric-line span {
-      color: var(--text-secondary);
+    .filter-pill {
+      background: #222530;
+      color: var(--ink-light);
+      border: 2px solid rgba(246, 242, 233, 0.24);
+      padding: 0.62rem 1.05rem;
       font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .metric-line strong {
-      color: var(--text-primary);
-      font-weight: 700;
-    }
-
-    .verdict-callout {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(16, 185, 129, 0.12));
-      border: 1px solid rgba(129, 140, 248, 0.35);
-      border-radius: var(--radius-lg);
-      padding: 1.05rem 1.15rem;
-      font-size: 0.84rem;
-      line-height: 1.52;
-    }
-
-    .verdict-callout strong {
-      display: block;
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: #a5b4fc;
-      margin-bottom: 0.28rem;
-    }
-
-    .verdict-callout.warn {
-      background: linear-gradient(135deg, rgba(244, 63, 94, 0.16), rgba(245, 158, 11, 0.12));
-      border-color: rgba(244, 63, 94, 0.4);
-    }
-
-    .verdict-callout.warn strong {
-      color: #fda4af;
-    }
-
-    /* Unified Control Dock: Filter Segmented Control + 10-Track Music Studio */
-    .control-dock {
-      background: var(--glass-card);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-xl);
-      padding: 1rem 1.25rem;
-      margin-bottom: 2rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.45);
-    }
-
-    .segmented-filters {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      background: var(--glass-inset);
-      padding: 0.35rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .seg-btn {
-      background: transparent;
-      color: var(--text-secondary);
-      border: none;
-      padding: 0.5rem 1rem;
-      border-radius: var(--radius-pill);
-      font-size: 0.78rem;
-      font-weight: 600;
+      letter-spacing: 0.05em;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.12s ease;
     }
 
-    .seg-btn:hover {
-      color: var(--text-primary);
+    .filter-pill:hover {
+      border-color: var(--acid);
+      color: var(--acid);
     }
 
-    .seg-btn.active {
-      background: linear-gradient(135deg, #6366f1, #4f46e5);
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+    .filter-pill.active {
+      background: var(--acid);
+      color: var(--ink);
+      border-color: var(--acid);
+      box-shadow: 3px 3px 0px var(--vermilion);
     }
 
-    /* Sleek Floating Music Player Pill */
-    .music-studio {
+    /* Hardware-Inspired 10-Track Synth Console */
+    .synth-deck {
+      background: var(--paper);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      box-shadow: 5px 5px 0px var(--gold);
+      padding: 0.8rem 1rem;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .synth-transport {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
-      background: var(--glass-inset);
-      border: 1px solid var(--border-subtle);
+      gap: 0.45rem;
+    }
+
+    .synth-step-btn {
+      background: var(--paper-2);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.76rem;
+      font-weight: 900;
       padding: 0.42rem 0.65rem;
-      border-radius: var(--radius-pill);
-      flex-wrap: wrap;
-    }
-
-    .m-btn {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
-      height: 34px;
-      padding: 0 0.85rem;
-      border-radius: var(--radius-pill);
-      font-size: 0.75rem;
-      font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s ease;
     }
 
-    .m-btn:hover {
-      background: rgba(255, 255, 255, 0.16);
+    .synth-step-btn:hover {
+      background: var(--acid);
     }
 
-    .m-btn.primary {
-      background: linear-gradient(135deg, #10b981, #059669);
-      border-color: transparent;
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
-    }
-
-    .m-btn.primary.playing {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.38);
-    }
-
-    .track-dropdown {
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-pill);
-      padding: 0.42rem 0.85rem;
+    .synth-play {
+      background: var(--ink);
+      color: var(--acid);
+      border: 2px solid var(--ink);
       font-size: 0.76rem;
-      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.45rem 0.9rem;
       cursor: pointer;
-      outline: none;
-      max-width: 270px;
     }
 
-    .track-dropdown option {
-      background: #121622;
-      color: #f4f5f8;
+    .synth-play.playing {
+      background: var(--vermilion);
+      color: #ffffff;
     }
 
-    .wave-bars {
+    .synth-select {
+      width: 100%;
+      background: #171920;
+      color: var(--acid);
+      border: 2px solid var(--ink);
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.76rem;
+      font-weight: 900;
+      padding: 0.46rem 0.7rem;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .eq-meter {
       display: inline-flex;
-      align-items: center;
+      align-items: flex-end;
       gap: 3px;
-      height: 18px;
-      padding: 0 6px;
+      height: 22px;
+      padding: 0 4px;
     }
 
-    .wave-bars span {
-      width: 3px;
+    .eq-meter span {
+      width: 5px;
       height: 5px;
-      border-radius: 99px;
-      background: #34d399;
-      transition: height 0.15s ease;
+      background: var(--ink);
+      border: 1px solid var(--ink);
     }
 
-    .wave-bars.active span:nth-child(1) { animation: wavePulse 0.5s ease-in-out infinite alternate; }
-    .wave-bars.active span:nth-child(2) { animation: wavePulse 0.36s ease-in-out 0.1s infinite alternate; }
-    .wave-bars.active span:nth-child(3) { animation: wavePulse 0.62s ease-in-out 0.2s infinite alternate; }
-    .wave-bars.active span:nth-child(4) { animation: wavePulse 0.42s ease-in-out 0.08s infinite alternate; }
-    .wave-bars.active span:nth-child(5) { animation: wavePulse 0.55s ease-in-out 0.16s infinite alternate; }
-
-    @keyframes wavePulse {
-      0% { height: 4px; opacity: 0.5; }
-      100% { height: 18px; opacity: 1; }
+    .eq-meter.active span {
+      background: var(--vermilion);
     }
 
-    /* 4-Card Premium Release Grid */
-    .release-matrix {
+    .eq-meter.active span:nth-child(1) { animation: eqBounce 0.45s ease-in-out infinite alternate; }
+    .eq-meter.active span:nth-child(2) { animation: eqBounce 0.33s ease-in-out 0.1s infinite alternate; }
+    .eq-meter.active span:nth-child(3) { animation: eqBounce 0.58s ease-in-out 0.18s infinite alternate; }
+    .eq-meter.active span:nth-child(4) { animation: eqBounce 0.4s ease-in-out 0.06s infinite alternate; }
+    .eq-meter.active span:nth-child(5) { animation: eqBounce 0.52s ease-in-out 0.14s infinite alternate; }
+
+    @keyframes eqBounce {
+      0% { height: 4px; }
+      100% { height: 22px; }
+    }
+
+    /* 4-Card Kinetic Monograph Grid */
+    .cards-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 1.65rem;
+      gap: 2.35rem;
     }
 
-    .release-card {
-      background: var(--glass-card);
-      backdrop-filter: blur(24px) saturate(150%);
-      -webkit-backdrop-filter: blur(24px) saturate(150%);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-xl);
-      padding: 1.85rem;
+    .zip-card {
+      background: var(--paper);
+      color: var(--ink);
+      border: var(--border-heavy);
+      box-shadow: var(--shadow-ink);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
-      box-shadow:
-        0 20px 40px -15px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .release-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 24px;
-      right: 24px;
-      height: 2px;
-      border-radius: 99px;
-      opacity: 0.85;
+    .zip-card:hover {
+      transform: translate(-4px, -4px);
+      box-shadow: 11px 11px 0px var(--acid);
     }
 
-    .release-card[data-era="modern"]::before {
-      background: linear-gradient(90deg, transparent, var(--modern-accent), transparent);
-    }
-
-    .release-card[data-era="legacy"]::before {
-      background: linear-gradient(90deg, transparent, var(--legacy-accent), transparent);
-    }
-
-    .release-card:hover {
-      transform: translateY(-6px);
-      background: var(--glass-card-hover);
-      border-color: var(--border-bright);
-      box-shadow:
-        0 30px 60px -15px rgba(0, 0, 0, 0.72),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
-    }
-
-    .release-card.recommended {
-      border-color: rgba(129, 140, 248, 0.55);
-      box-shadow:
-        0 24px 50px -12px rgba(99, 102, 241, 0.25),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
-    }
-
-    .release-card.hidden {
+    .zip-card.hidden {
       display: none;
     }
 
-    .card-top-meta {
+    .card-top-strip {
+      padding: 0.72rem 1.35rem;
+      border-bottom: 3px solid var(--ink);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1.15rem;
-    }
-
-    .era-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.76rem;
+      font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
-      padding: 0.3rem 0.75rem;
-      border-radius: var(--radius-pill);
+      letter-spacing: 0.08em;
     }
 
-    .release-card[data-era="modern"] .era-tag {
-      background: var(--modern-soft);
-      color: #a5b4fc;
-      border: 1px solid rgba(99, 102, 241, 0.35);
-    }
-
-    .release-card[data-era="legacy"] .era-tag {
-      background: var(--legacy-soft);
-      color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-    }
-
-    .rec-pill {
-      display: none;
-      background: linear-gradient(135deg, #10b981, #059669);
+    .zip-card[data-era="modern"] .card-top-strip {
+      background: var(--cobalt);
       color: #ffffff;
-      font-size: 0.68rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 0.28rem 0.72rem;
-      border-radius: var(--radius-pill);
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
     }
 
-    .release-card.recommended .rec-pill {
+    .zip-card[data-era="legacy"] .card-top-strip {
+      background: var(--vermilion);
+      color: #ffffff;
+    }
+
+    .rec-flag {
+      display: none;
+      position: absolute;
+      top: -15px;
+      right: 16px;
+      background: var(--acid);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0px var(--ink);
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 0.24rem 0.65rem;
+      text-transform: uppercase;
+      z-index: 10;
+    }
+
+    .zip-card.recommended .rec-flag {
       display: inline-block;
     }
 
-    .card-title-row {
+    .card-body {
+      padding: 1.75rem;
+    }
+
+    .title-flex {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 0.75rem;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.75rem;
     }
 
-    .release-card h2 {
-      font-size: 1.68rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--text-primary);
-    }
-
-    .zip-kind-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
+    .zip-card h2 {
+      font-size: 1.95rem;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.28rem 0.68rem;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
+    }
+
+    .type-stamp {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 0.26rem 0.6rem;
+      border: 2px solid var(--ink);
+      background: var(--paper-2);
       white-space: nowrap;
     }
 
-    .release-desc {
-      color: var(--text-secondary);
-      font-size: 0.93rem;
-      line-height: 1.58;
+    .card-desc {
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      line-height: 1.55;
       margin-bottom: 1.35rem;
+      font-weight: 500;
     }
 
-    /* Sleek Telemetry Spec Box */
-    .telemetry-card {
-      background: var(--glass-inset);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 0.35rem 0.95rem;
-      margin-bottom: 1.4rem;
+    .spec-table {
+      border: 2px solid var(--ink);
+      background: #ffffff;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.8rem;
     }
 
-    .t-line {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.62rem 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 0.82rem;
+    .spec-row {
+      display: grid;
+      grid-template-columns: 106px 1fr;
+      border-bottom: 1.5px solid var(--ink);
     }
 
-    .t-line:last-child {
+    .spec-row:last-child {
       border-bottom: none;
     }
 
-    .t-k {
-      color: var(--text-muted);
-      font-size: 0.73rem;
-      font-weight: 700;
+    .spec-key {
+      padding: 0.52rem 0.7rem;
+      background: var(--paper-2);
+      border-right: 1.5px solid var(--ink);
+      font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      font-size: 0.72rem;
+      display: flex;
+      align-items: center;
     }
 
-    .t-v {
-      color: var(--text-primary);
-      font-weight: 600;
+    .spec-val {
+      padding: 0.52rem 0.75rem;
+      font-weight: 700;
       display: flex;
+      justify-content: space-between;
       align-items: center;
       gap: 0.5rem;
       flex-wrap: wrap;
-      justify-content: flex-end;
-      text-align: right;
     }
 
-    .detect-badge {
-      font-size: 0.66rem;
-      font-weight: 800;
+    .badge-state {
+      font-size: 0.67rem;
+      font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.18rem 0.55rem;
-      border-radius: var(--radius-pill);
+      padding: 0.15rem 0.45rem;
+      border: 1.5px solid var(--ink);
     }
 
-    .detect-badge.live {
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.4);
+    .badge-state.live {
+      background: var(--mint);
+      color: var(--ink);
     }
 
-    .detect-badge.wait {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-secondary);
-      border: 1px solid var(--border-subtle);
+    .badge-state.wait {
+      background: var(--paper-2);
+      color: var(--ink-soft);
     }
 
-    /* Gradient Download CTA */
-    .download-cta {
+    .card-cta-wrap {
+      padding: 0 1.75rem 1.75rem;
+    }
+
+    .cta-btn {
       display: flex;
       justify-content: space-between;
       align-items: center;
       width: 100%;
-      padding: 0.95rem 1.25rem;
-      border-radius: var(--radius-lg);
+      padding: 1rem 1.25rem;
+      border: 2.5px solid var(--ink);
+      box-shadow: var(--shadow-btn);
       text-decoration: none;
-      font-size: 0.88rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      transition: transform 0.18s ease, box-shadow 0.22s ease, filter 0.2s ease;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
 
-    .download-cta:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
+    .cta-btn:hover {
+      transform: translate(-1px, -1px);
     }
 
-    .download-cta:active {
-      transform: translateY(1px);
+    .cta-btn:active {
+      transform: translate(4px, 4px);
+      box-shadow: none;
     }
 
-    .cta-modern-std {
-      background: linear-gradient(135deg, #6366f1, #4338ca);
-      color: #ffffff;
-      box-shadow: 0 10px 24px -6px rgba(99, 102, 241, 0.5);
-    }
+    .btn-m-std { background: var(--cobalt); color: #ffffff; }
+    .btn-m-port { background: var(--acid); color: var(--ink); }
+    .btn-l-std { background: var(--vermilion); color: #ffffff; }
+    .btn-l-port { background: var(--gold); color: var(--ink); }
 
-    .cta-modern-port {
-      background: rgba(99, 102, 241, 0.14);
-      color: #c7d2fe;
-      border: 1px solid rgba(99, 102, 241, 0.45);
-    }
-
-    .cta-legacy-std {
-      background: linear-gradient(135deg, #f59e0b, #b45309);
-      color: #ffffff;
-      box-shadow: 0 10px 24px -6px rgba(245, 158, 11, 0.45);
-    }
-
-    .cta-legacy-port {
-      background: rgba(245, 158, 11, 0.14);
-      color: #fde68a;
-      border: 1px solid rgba(245, 158, 11, 0.45);
-    }
-
-    .cta-size-pill {
-      background: rgba(0, 0, 0, 0.28);
-      padding: 0.22rem 0.65rem;
-      border-radius: var(--radius-pill);
+    .size-box {
+      border: 1.5px solid currentColor;
+      padding: 0.14rem 0.5rem;
+      font-family: "Courier New", Courier, monospace;
       font-size: 0.74rem;
-      font-weight: 700;
+      font-weight: 900;
     }
 
     /* Toast */
-    .toast-pill {
+    .toast-box {
       position: fixed;
-      bottom: 1.5rem;
-      right: 1.5rem;
-      background: rgba(18, 22, 34, 0.92);
-      backdrop-filter: blur(16px);
-      color: var(--text-primary);
-      border: 1px solid rgba(129, 140, 248, 0.45);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
-      padding: 0.8rem 1.25rem;
-      border-radius: var(--radius-pill);
-      font-size: 0.8rem;
-      font-weight: 600;
+      bottom: 1.4rem;
+      right: 1.4rem;
+      background: var(--acid);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--ink);
+      padding: 0.8rem 1.2rem;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
       z-index: 999;
-      transform: translateY(180%);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(170%);
+      transition: transform 0.22s ease;
     }
 
-    .toast-pill.show {
+    .toast-box.show {
       transform: translateY(0);
     }
 
     @media (max-width: 940px) {
-      .hero-bento { grid-template-columns: 1fr; }
-      .release-matrix { grid-template-columns: 1fr; }
+      .hero-split { grid-template-columns: 1fr; }
+      .synth-deck { grid-template-columns: 1fr; }
+      .cards-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <div class="aurora-bg" aria-hidden="true">
-    <div class="aurora-orb-1"></div>
-    <div class="aurora-orb-2"></div>
-  </div>
-  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="kinetic-bg" aria-hidden="true"></div>
 
-  <!-- Top Frosted Bar -->
-  <nav class="navbar">
-    <div class="nav-left">
-      <span class="status-pill-live"><span class="status-dot"></span> Archive Telemetry</span>
-      <span class="build-counter-text" id="buildCounter">Scanning builds/ directory...</span>
+  <!-- Top Acid Telemetry Strip -->
+  <header class="marquee-bar">
+    <div class="marquee-left">
+      <span class="live-chip">ARCHIVE TELEMETRY</span>
+      <span class="counter-readout" id="buildCounter">SCANNING BUILDS/ DIRECTORY...</span>
     </div>
-    <div class="nav-right">
-      <button class="nav-btn" id="rescanBtn" type="button">Rescan Builds</button>
-      <button class="nav-btn" id="sfxBtn" type="button">SFX: On</button>
+    <div class="marquee-right">
+      <button class="top-action-btn" id="rescanBtn" type="button">RESCAN BUILDS</button>
+      <button class="top-action-btn" id="sfxBtn" type="button">SFX: ON</button>
     </div>
-  </nav>
+  </header>
 
-  <div class="main-wrap">
+  <div class="container">
 
-    <!-- Bento Hero & System Compatibility Radar -->
-    <header class="hero-bento">
-      <section class="glass-panel">
-        <div class="hero-eyebrow">Automatic ZIP Weight Detection</div>
-        <h1>Project Releases</h1>
-        <p class="hero-subtitle">
-          Upload your Standard and Portable <strong>.zip</strong> archives into the <strong>builds/</strong> folder in your repository—each archive is detected automatically with its exact weight (KB / MB / bytes).
-        </p>
-
-        <div class="os-test-bar" aria-label="Test OS Detection">
-          <span class="os-test-label">Preview OS Radar:</span>
-          <button class="os-chip active" data-sim="auto" type="button">Auto</button>
-          <button class="os-chip" data-sim="win11" type="button">Win 10/11</button>
-          <button class="os-chip" data-sim="win7" type="button">Win 7</button>
-          <button class="os-chip" data-sim="otherwin" type="button">Win 8/XP</button>
-          <button class="os-chip" data-sim="android" type="button">Android / Linux Mob</button>
-        </div>
-      </section>
-
-      <aside class="glass-panel radar-panel" aria-label="Host System Compatibility Radar">
+    <!-- Split Poster Hero + Host System Radar -->
+    <section class="hero-split">
+      <div class="poster-block">
         <div>
-          <div class="radar-top-head">
-            <span>Host System Radar</span>
-            <span class="radar-badge-mode" id="radarModeTag">Auto</span>
+          <div class="tag-row">
+            <span class="stamp-badge">AUTO ZIP WEIGHT DETECTOR</span>
+            <span class="stamp-badge alt">STANDARD &amp; PORTABLE .ZIP</span>
           </div>
-          <div class="radar-metrics" style="margin-top: 1rem;">
-            <div class="metric-line"><span>Platform</span><strong id="osVal">Checking...</strong></div>
-            <div class="metric-line"><span>Architecture</span><strong id="archVal">Checking...</strong></div>
-            <div class="metric-line"><span>CPU Threads</span><strong id="coresVal">Checking...</strong></div>
+          <h1>
+            Project
+            <span class="stroke-word">Releases</span>
+          </h1>
+          <p class="poster-copy">
+            Upload your Standard and Portable <strong>.zip</strong> archives into the <strong>builds/</strong> folder in your repository—each archive is detected automatically with its exact weight (KB / MB / bytes).
+          </p>
+        </div>
+
+        <div class="radar-switcher" aria-label="Test OS Detection">
+          <span class="switcher-title">PREVIEW OS RADAR:</span>
+          <button class="os-btn active" data-sim="auto" type="button">AUTO</button>
+          <button class="os-btn" data-sim="win11" type="button">WIN 10/11</button>
+          <button class="os-btn" data-sim="win7" type="button">WIN 7</button>
+          <button class="os-btn" data-sim="otherwin" type="button">WIN 8/XP</button>
+          <button class="os-btn" data-sim="android" type="button">ANDROID / LINUX MOB</button>
+        </div>
+      </div>
+
+      <aside class="radar-box" aria-label="Host System Compatibility Radar">
+        <div>
+          <div class="radar-heading">
+            <span>HOST SYSTEM RADAR</span>
+            <span class="radar-mode-pill" id="radarModeTag">AUTO</span>
+          </div>
+          <div class="radar-list">
+            <div><span>PLATFORM</span><strong id="osVal">CHECKING...</strong></div>
+            <div><span>ARCHITECTURE</span><strong id="archVal">CHECKING...</strong></div>
+            <div><span>CPU THREADS</span><strong id="coresVal">CHECKING...</strong></div>
           </div>
         </div>
 
-        <div class="verdict-callout" id="verdictBox">
-          <strong id="verdictTitle">System Check</strong>
+        <div class="verdict-card" id="verdictBox">
+          <strong id="verdictTitle">SYSTEM CHECK</strong>
           <span id="verdictMsg">Detecting your operating system...</span>
         </div>
       </aside>
-    </header>
+    </section>
 
-    <!-- Segmented Filter Bar + 10-Track Satisfying JS Music Studio -->
-    <section class="control-dock" aria-label="Archive Filters and 10-Track Music Player">
-      <div class="segmented-filters">
-        <button class="seg-btn active" data-filter="all" type="button">All Archives (4)</button>
-        <button class="seg-btn" data-filter="modern" type="button">Modern PC (2)</button>
-        <button class="seg-btn" data-filter="legacy" type="button">Legacy Edition (2)</button>
-        <button class="seg-btn" data-filter="portable" type="button">Portable Only (2)</button>
+    <!-- Filter Controls + 10-Track Satisfying JS Synth Deck -->
+    <section class="control-deck" aria-label="Filters and 10-Track JS Music Player">
+      <div class="filter-strip">
+        <button class="filter-pill active" data-filter="all" type="button">ALL ARCHIVES (04)</button>
+        <button class="filter-pill" data-filter="modern" type="button">MODERN PC (02)</button>
+        <button class="filter-pill" data-filter="legacy" type="button">LEGACY EDITION (02)</button>
+        <button class="filter-pill" data-filter="portable" type="button">PORTABLE ONLY (02)</button>
       </div>
 
-      <div class="music-studio" aria-label="10-Track JavaScript Synthesizer">
-        <button class="m-btn" id="prevTrackBtn" type="button" title="Previous Track">&laquo;</button>
-        <button class="m-btn primary" id="musicToggleBtn" type="button">Play Music</button>
-        <button class="m-btn" id="nextTrackBtn" type="button" title="Next Track">&raquo;</button>
+      <div class="synth-deck" aria-label="10-Track JavaScript Synthesizer">
+        <div class="synth-transport">
+          <button class="synth-step-btn" id="prevTrackBtn" type="button" title="Previous Track">&lt;&lt;</button>
+          <button class="synth-play" id="musicToggleBtn" type="button">PLAY MUSIC</button>
+          <button class="synth-step-btn" id="nextTrackBtn" type="button" title="Next Track">&gt;&gt;</button>
+        </div>
 
-        <select class="track-dropdown" id="musicTrackSelect" aria-label="Select from 10 Satisfying JS Tracks">
-          <option value="0">01 // Velvet Rhodes Lo-Fi</option>
-          <option value="1">02 // Glass Marimba Raindrops</option>
-          <option value="2">03 // Midnight Music Box</option>
-          <option value="3">04 // Golden Hour Electric Piano</option>
-          <option value="4">05 // Deep Space Celesta</option>
-          <option value="5">06 // Tokyo Rain Synthwave</option>
-          <option value="6">07 // Zen Kalimba Stream</option>
-          <option value="7">08 // Aurora Harp Cascade</option>
-          <option value="8">09 // Vinyl Cafe Waltz</option>
-          <option value="9">10 // Crystal Ambient Horizon</option>
+        <select class="synth-select" id="musicTrackSelect" aria-label="Choose from 10 Satisfying JS Tracks">
+          <option value="0">01 // VELVET RHODES LO-FI (WARM CHORDS)</option>
+          <option value="1">02 // GLASS MARIMBA RAINDROPS (PEACEFUL)</option>
+          <option value="2">03 // MIDNIGHT MUSIC BOX (DELICATE BELLS)</option>
+          <option value="3">04 // GOLDEN HOUR ELECTRIC PIANO (SOULFUL)</option>
+          <option value="4">05 // DEEP SPACE CELESTA (DREAMY DRIFT)</option>
+          <option value="5">06 // TOKYO RAIN SYNTHWAVE (SMOOTH PULSE)</option>
+          <option value="6">07 // ZEN KALIMBA STREAM (ORGANIC PLUCKS)</option>
+          <option value="7">08 // AURORA HARP CASCADE (ETHEREAL)</option>
+          <option value="8">09 // VINYL CAFE WALTZ (COZY NOSTALGIA)</option>
+          <option value="9">10 // CRYSTAL AMBIENT HORIZON (MEDITATIVE)</option>
         </select>
 
-        <div class="wave-bars" id="visualizer" aria-hidden="true">
+        <div class="eq-meter" id="visualizer" aria-hidden="true">
           <span></span><span></span><span></span><span></span><span></span>
         </div>
       </div>
     </section>
 
     <!-- 4-Card ZIP Release Grid -->
-    <main class="release-matrix" id="cardsGrid">
+    <main class="cards-grid" id="cardsGrid">
 
       <!-- 1. MODERN STANDARD ZIP -->
-      <article class="release-card" data-era="modern" data-mode="standard" id="card-mod-std">
+      <article class="zip-card" data-era="modern" data-mode="standard" id="card-mod-std">
+        <span class="rec-flag">RECOMMENDED FOR YOUR PC</span>
         <div>
-          <div class="card-top-meta">
-            <span class="era-tag">Modern PC &bull; Win 10 / 11</span>
-            <span class="rec-pill">Recommended for your PC</span>
+          <div class="card-top-strip">
+            <span>01 // MODERN PC</span>
+            <span>WIN 10 / 11</span>
           </div>
-          <div class="card-title-row">
-            <h2>Modern Standard</h2>
-            <span class="zip-kind-badge">Standard .ZIP</span>
-          </div>
-          <p class="release-desc">
-            Complete Standard release archive for Windows 10 and Windows 11 with full installer package and assets.
-          </p>
-
-          <div class="telemetry-card">
-            <div class="t-line">
-              <span class="t-k">Archive</span>
-              <span class="t-v">
-                <span>App-Modern-Standard.zip</span>
-                <span class="detect-badge wait" id="status-mod-std">Scanning</span>
-              </span>
+          <div class="card-body">
+            <div class="title-flex">
+              <h2>Modern Standard</h2>
+              <span class="type-stamp">STANDARD .ZIP</span>
             </div>
-            <div class="t-line">
-              <span class="t-k">Weight</span>
-              <span class="t-v">
-                <span id="weight-mod-std">Checking builds/...</span>
-                <span id="bytes-mod-std" style="color:var(--text-muted); font-size:0.74rem;"></span>
-              </span>
-            </div>
-            <div class="t-line">
-              <span class="t-k">Updated</span>
-              <span class="t-v" id="mod-mod-std">Awaiting upload in builds/</span>
+            <p class="card-desc">
+              Complete Standard release archive for Windows 10 and Windows 11 with installer package and full resources.
+            </p>
+            <div class="spec-table">
+              <div class="spec-row">
+                <div class="spec-key">ARCHIVE</div>
+                <div class="spec-val">
+                  <span>App-Modern-Standard.zip</span>
+                  <span class="badge-state wait" id="status-mod-std">SCANNING</span>
+                </div>
+              </div>
+              <div class="spec-row">
+                <div class="spec-key">WEIGHT</div>
+                <div class="spec-val">
+                  <span id="weight-mod-std">Checking builds/...</span>
+                  <span id="bytes-mod-std" style="color:var(--ink-soft); font-size:0.72rem;"></span>
+                </div>
+              </div>
+              <div class="spec-row">
+                <div class="spec-key">UPDATED</div>
+                <div class="spec-val">
+                  <span id="mod-mod-std">Awaiting upload in builds/</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-
-        <a href="builds/App-Modern-Standard.zip" class="download-cta cta-modern-std" id="dl-mod-std" download>
-          <span>Download Modern Standard</span>
-          <span class="cta-size-pill" id="badge-mod-std">.ZIP</span>
-        </a>
+        <div class="card-cta-wrap">
+          <a href="builds/App-Modern-Standard.zip" class="cta-btn btn-m-std" id="dl-mod-std" download>
+            <span>DOWNLOAD MODERN STANDARD</span>
+            <span class="size-box" id="badge-mod-std">.ZIP</span>
+          </a>
+        </div>
       </article>
 
       <!-- 2. MODERN PORTABLE ZIP -->
-      <article class="release-card" data-era="modern" data-mode="portable" id="card-mod-port">
+      <article class="zip-card" data-era="modern" data-mode="portable" id="card-mod-port">
+        <span class="rec-flag">ZERO-INSTALL PICK</span>
         <div>
-          <div class="card-top-meta">
-            <span class="era-tag">Modern PC &bull; Win 10 / 11</span>
-            <span class="rec-pill">Zero-Install Pick</span>
+          <div class="card-top-strip">
+            <span>02 // MODERN PC</span>
+            <span>WIN 10 / 11</span>
           </div>
-          <div class="card-title-row">
-            <h2>Modern Portable</h2>
-            <span class="zip-kind-badge">Portable .ZIP</span>
-          </div>
-          <p class="release-desc">
-            Extract-and-run Portable archive for Windows 10 and Windows 11. Zero installation required from any directory.
-          </p>
-
-          <div class="telemetry-card">
-            <div class="t-line">
-              <span class="t-k">Archive</span>
-              <span class="t-v">
-                <span>App-Modern-Portable.zip</span>
-                <span class="detect-badge wait" id="status-mod-port">Scanning</span>
-              </span>
+          <div class="card-body">
+            <div class="title-flex">
+              <h2>Modern Portable</h2>
+              <span class="type-stamp">PORTABLE .ZIP</span>
             </div>
-            <div class="t-line">
-              <span class="t-k">Weight</span>
-              <span class="t-v">
-                <span id="weight-mod-port">Checking builds/...</span>
-                <span id="bytes-mod-port" style="color:var(--text-muted); font-size:0.74rem;"></span>
-              </span>
-            </div>
-            <div class="t-line">
-              <span class="t-k">Updated</span>
-              <span class="t-v" id="mod-mod-port">Awaiting upload in builds/</span>
+            <p class="card-desc">
+              Extract-and-run Portable archive for Windows 10 and Windows 11. Zero installation required from any folder.
+            </p>
+            <div class="spec-table">
+              <div class="spec-row">
+                <div class="spec-key">ARCHIVE</div>
+                <div class="spec-val">
+                  <span>App-Modern-Portable.zip</span>
+                  <span class="badge-state wait" id="status-mod-port">SCANNING</span>
+                </div>
+              </div>
+              <div class="spec-row">
+                <div class="spec-key">WEIGHT</div>
+                <div class="spec-val">
+                  <span id="weight-mod-port">Checking builds/...</span>
+                  <span id="bytes-mod-port" style="color:var(--ink-soft); font-size:0.72rem;"></span>
+                </div>
+              </div>
+              <div class="spec-row">
+                <div class="spec-key">UPDATED</div>
+                <div class="spec-val">
+                  <span id="mod-mod-port">Awaiting upload in builds/</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-
-        <a href="builds/App-Modern-Portable.zip" class="download-cta cta-modern-port" id="dl-mod-port" download>
-          <span>Download Modern Portable</span>
-          <span class="cta-size-pill" id="badge-mod-port">.ZIP</span>
-        </a>
+        <div class="card-cta-wrap">
+          <a href="builds/App-Modern-Portable.zip" class="cta-btn btn-m-port" id="dl-mod-port" download>
+            <span>DOWNLOAD MODERN PORTABLE</span>
+            <span class="size-box" id="badge-mod-port">.ZIP</span>
+          </a>
+        </div>
       </article>
 
       <!-- 3. LEGACY STANDARD ZIP -->
-      <article class="release-card" data-era="legacy" data-mode="standard" id="card-leg-std">
+      <article class="zip-card" data-era="legacy" data-mode="standard" id="card-leg-std">
+        <span class="rec-flag">RECOMMENDED FOR YOUR PC</span>
         <div>
-          <div class="card-top-meta">
-            <span class="era-tag">Legacy Edition &bull; Windows 7</span>
-            <span class="rec-pill">Recommended for your PC</span>
+          <div class="card-top-strip">
+            <span>03 // LEGACY EDITION</span>
+            <span>WINDOWS 7</span>
           </div>
-          <div class="card-title-row">
-            <h2>Legacy Standard</h2>
-            <span class="zip-kind-badge">Standard .ZIP</span>
-          </div>
-          <p class="release-desc">
-            Standard release archive engineered specifically for Windows 7 systems with classic runtime compatibility.
-          </p>
-
-          <div class="telemetry-card">
-            <div class="t-line">
-              <span class="t-k">Archive</span>
-              <span class="t-v">
-                <span>App-Legacy-Standard.zip</span>
-                <span class="detect-badge wait" id="status-leg-std">Scanning</span>
-              </span>
+          <div class="card-body">
+            <div class="title-flex">
+              <h2>Legacy Standard</h2>
+              <span class="type-stamp">STANDARD .ZIP</span>
             </div>
-            <div class="t-line">
-              <span class="t-k">Weight</span>
-              <span class="t-v">
-                <span id="weight-leg-std">Checking builds/...</span>
-                <span id="bytes-leg-std" style="color:var(--text-muted); font-size:0.74rem;"></span>
-              </span>
-            </div>
-            <div class="t-line">
-              <span class="t-k">Updated</span>
-              <span class="t-v" id="mod-leg-std">Awaiting upload in builds/</span>
+            <p class="card-desc">
+              Standard release archive built specifically for Windows 7 systems with classic runtime support.
+            </p>
+            <div class="spec-table">
+              <div class="spec-row">
+                <div class="spec-key">ARCHIVE</div>
+                <div class="spec-val">
+                  <span>App-Legacy-Standard.zip</span>
+                  <span class="badge-state wait" id="status-leg-std">SCANNING</span>
+                </div>
+              </div>
+              <div class="spec-row">
+                <div class="spec-key">WEIGHT</div>
+                <div class="spec-val">
+                  <span id="weight-leg-std">Checking builds/...</span>
+                  <span id="bytes-leg-std" style="color:var(--ink-soft); font-size:0.72rem;"></span>
+                </div>
+              </div>
+              <div class="spec-row">
+                <div class="spec-key">UPDATED</div>
+                <div class="spec-val">
+                  <span id="mod-leg-std">Awaiting upload in builds/</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-
-        <a href="builds/App-Legacy-Standard.zip" class="download-cta cta-legacy-std" id="dl-leg-std" download>
-          <span>Download Legacy Standard</span>
-          <span class="cta-size-pill" id="badge-leg-std">.ZIP</span>
-        </a>
+        <div class="card-cta-wrap">
+          <a href="builds/App-Legacy-Standard.zip" class="cta-btn btn-l-std" id="dl-leg-std" download>
+            <span>DOWNLOAD LEGACY STANDARD</span>
+            <span class="size-box" id="badge-leg-std">.ZIP</span>
+          </a>
+        </div>
       </article>
 
       <!-- 4. LEGACY PORTABLE ZIP -->
-      <article class="release-card" data-era="legacy" data-mode="portable" id="card-leg-port">
+      <article class="zip-card" data-era="legacy" data-mode="portable" id="card-leg-port">
+        <span class="rec-flag">ZERO-INSTALL PICK</span>
         <div>
-          <div class="card-top-meta">
-            <span class="era-tag">Legacy Edition &bull; Windows 7</span>
-            <span class="rec-pill">Zero-Install Pick</span>
+          <div class="card-top-strip">
+            <span>04 // LEGACY EDITION</span>
+            <span>WINDOWS 7</span>
           </div>
-          <div class="card-title-row">
-            <h2>Legacy Portable</h2>
-            <span class="zip-kind-badge">Portable .ZIP</span>
-          </div>
-          <p class="release-desc">
-            Lightweight Portable ZIP package for Windows 7. Extract anywhere and launch immediately without setup.
-          </p>
-
-          <div class="telemetry-card">
-            <div class="t-line">
-              <span class="t-k">Archive</span>
-              <span class="t-v">
-                <span>App-Legacy-Portable.zip</span>
-                <span class="detect-badge wait" id="status-leg-port">Scanning</span>
-              </span>
+          <div class="card-body">
+            <div class="title-flex">
+              <h2>Legacy Portable</h2>
+              <span class="type-stamp">PORTABLE .ZIP</span>
             </div>
-            <div class="t-line">
-              <span class="t-k">Weight</span>
-              <span class="t-v">
-                <span id="weight-leg-port">Checking builds/...</span>
-                <span id="bytes-leg-port" style="color:var(--text-muted); font-size:0.74rem;"></span>
-              </span>
-            </div>
-            <div class="t-line">
-              <span class="t-k">Updated</span>
-              <span class="t-v" id="mod-leg-port">Awaiting upload in builds/</span>
+            <p class="card-desc">
+              Lightweight Portable ZIP package for Windows 7. Extract anywhere and launch immediately without setup.
+            </p>
+            <div class="spec-table">
+              <div class="spec-row">
+                <div class="spec-key">ARCHIVE</div>
+                <div class="spec-val">
+                  <span>App-Legacy-Portable.zip</span>
+                  <span class="badge-state wait" id="status-leg-port">SCANNING</span>
+                </div>
+              </div>
+              <div class="spec-row">
+                <div class="spec-key">WEIGHT</div>
+                <div class="spec-val">
+                  <span id="weight-leg-port">Checking builds/...</span>
+                  <span id="bytes-leg-port" style="color:var(--ink-soft); font-size:0.72rem;"></span>
+                </div>
+              </div>
+              <div class="spec-row">
+                <div class="spec-key">UPDATED</div>
+                <div class="spec-val">
+                  <span id="mod-leg-port">Awaiting upload in builds/</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-
-        <a href="builds/App-Legacy-Portable.zip" class="download-cta cta-legacy-port" id="dl-leg-port" download>
-          <span>Download Legacy Portable</span>
-          <span class="cta-size-pill" id="badge-leg-port">.ZIP</span>
-        </a>
+        <div class="card-cta-wrap">
+          <a href="builds/App-Legacy-Portable.zip" class="cta-btn btn-l-port" id="dl-leg-port" download>
+            <span>DOWNLOAD LEGACY PORTABLE</span>
+            <span class="size-box" id="badge-leg-port">.ZIP</span>
+          </a>
+        </div>
       </article>
 
     </main>
   </div>
 
-  <div class="toast-pill" id="toast">Ready</div>
+  <div class="toast-box" id="toast">READY</div>
 
   <script>
     (function () {
@@ -1133,10 +1065,10 @@
           const ctx = getAudio();
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
-          osc.type = "sine";
+          osc.type = "triangle";
           osc.frequency.setValueAtTime(freq, ctx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + dur);
-          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(120, ctx.currentTime + dur);
+          gain.gain.setValueAtTime(0.09, ctx.currentTime);
           gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
           osc.connect(gain);
           gain.connect(ctx.destination);
@@ -1148,14 +1080,14 @@
       const sfxBtn = document.getElementById("sfxBtn");
       sfxBtn.addEventListener("click", () => {
         sfxEnabled = !sfxEnabled;
-        sfxBtn.textContent = sfxEnabled ? "SFX: On" : "SFX: Off";
+        sfxBtn.textContent = sfxEnabled ? "SFX: ON" : "SFX: OFF";
         if (sfxEnabled) playClickSfx(760, 0.035);
       });
 
       /* 10 Warm, Satisfying JavaScript Synthesized Tracks */
       const TRACK_LIBRARY = [
         {
-          name: "01 // Velvet Rhodes Lo-Fi",
+          name: "01 // VELVET RHODES LO-FI",
           tempoMs: 460,
           wave: "triangle",
           subWave: "sine",
@@ -1169,7 +1101,7 @@
           ]
         },
         {
-          name: "02 // Glass Marimba Raindrops",
+          name: "02 // GLASS MARIMBA RAINDROPS",
           tempoMs: 320,
           wave: "sine",
           subWave: "triangle",
@@ -1183,7 +1115,7 @@
           ]
         },
         {
-          name: "03 // Midnight Music Box",
+          name: "03 // MIDNIGHT MUSIC BOX",
           tempoMs: 410,
           wave: "sine",
           subWave: "sine",
@@ -1197,7 +1129,7 @@
           ]
         },
         {
-          name: "04 // Golden Hour Electric Piano",
+          name: "04 // GOLDEN HOUR ELECTRIC PIANO",
           tempoMs: 500,
           wave: "triangle",
           subWave: "sine",
@@ -1211,7 +1143,7 @@
           ]
         },
         {
-          name: "05 // Deep Space Celesta",
+          name: "05 // DEEP SPACE CELESTA",
           tempoMs: 620,
           wave: "sine",
           subWave: "triangle",
@@ -1225,7 +1157,7 @@
           ]
         },
         {
-          name: "06 // Tokyo Rain Synthwave",
+          name: "06 // TOKYO RAIN SYNTHWAVE",
           tempoMs: 250,
           wave: "triangle",
           subWave: "sine",
@@ -1239,7 +1171,7 @@
           ]
         },
         {
-          name: "07 // Zen Kalimba Stream",
+          name: "07 // ZEN KALIMBA STREAM",
           tempoMs: 360,
           wave: "sine",
           subWave: "triangle",
@@ -1253,7 +1185,7 @@
           ]
         },
         {
-          name: "08 // Aurora Harp Cascade",
+          name: "08 // AURORA HARP CASCADE",
           tempoMs: 290,
           wave: "triangle",
           subWave: "sine",
@@ -1267,7 +1199,7 @@
           ]
         },
         {
-          name: "09 // Vinyl Cafe Waltz",
+          name: "09 // VINYL CAFE WALTZ",
           tempoMs: 440,
           wave: "triangle",
           subWave: "sine",
@@ -1281,7 +1213,7 @@
           ]
         },
         {
-          name: "10 // Crystal Ambient Horizon",
+          name: "10 // CRYSTAL AMBIENT HORIZON",
           tempoMs: 660,
           wave: "sine",
           subWave: "sine",
@@ -1359,7 +1291,7 @@
       function startAudio() {
         getAudio();
         isPlaying = true;
-        musicToggleBtn.textContent = "Pause";
+        musicToggleBtn.textContent = "PAUSE MUSIC";
         musicToggleBtn.classList.add("playing");
         visualizer.classList.add("active");
         clearTimeout(stepTimer);
@@ -1369,7 +1301,7 @@
       function pauseAudio() {
         isPlaying = false;
         clearTimeout(stepTimer);
-        musicToggleBtn.textContent = "Play Music";
+        musicToggleBtn.textContent = "PLAY MUSIC";
         musicToggleBtn.classList.remove("playing");
         visualizer.classList.remove("active");
       }
@@ -1377,10 +1309,10 @@
       musicToggleBtn.addEventListener("click", () => {
         if (isPlaying) {
           pauseAudio();
-          notify("Music paused");
+          notify("MUSIC PAUSED");
         } else {
           startAudio();
-          notify(`Playing ${TRACK_LIBRARY[parseInt(trackSelect.value, 10)].name}`);
+          notify(`PLAYING ${TRACK_LIBRARY[parseInt(trackSelect.value, 10)].name}`);
         }
       });
 
@@ -1390,7 +1322,7 @@
           clearTimeout(stepTimer);
           scheduleNextNote();
         }
-        notify(`Selected ${TRACK_LIBRARY[parseInt(trackSelect.value, 10)].name}`);
+        notify(`SELECTED ${TRACK_LIBRARY[parseInt(trackSelect.value, 10)].name}`);
       });
 
       document.getElementById("prevTrackBtn").addEventListener("click", () => {
@@ -1475,15 +1407,15 @@
           if (fileSize !== null) {
             detected++;
             const formatted = formatWeight(fileSize);
-            statusEl.textContent = "Detected";
-            statusEl.className = "detect-badge live";
+            statusEl.textContent = "DETECTED";
+            statusEl.className = "badge-state live";
             weightEl.textContent = formatted;
             bytesEl.textContent = `(${fileSize.toLocaleString()} bytes)`;
             badgeEl.textContent = formatted;
             modEl.textContent = lastModified ? new Date(lastModified).toLocaleDateString() : "Ready in builds/";
           } else {
-            statusEl.textContent = "Awaiting .ZIP";
-            statusEl.className = "detect-badge wait";
+            statusEl.textContent = "AWAITING .ZIP";
+            statusEl.className = "badge-state wait";
             weightEl.textContent = "Upload .zip to builds/";
             bytesEl.textContent = "";
             badgeEl.textContent = ".ZIP";
@@ -1492,7 +1424,7 @@
         }
 
         document.getElementById("buildCounter").textContent =
-          `Detected ${detected} / 4 .ZIP archives`;
+          `DETECTED ${detected} / 4 .ZIP ARCHIVES`;
       }
 
       scanBuildsFolder();
@@ -1500,7 +1432,7 @@
       document.getElementById("rescanBtn").addEventListener("click", () => {
         playClickSfx(650, 0.03);
         scanBuildsFolder();
-        notify("Rescanned builds/ directory");
+        notify("RESCANNED BUILDS/ DIRECTORY");
       });
 
       /* OS & Ecosystem Detection Rules */
@@ -1515,15 +1447,15 @@
         const verdictMsg = document.getElementById("verdictMsg");
         const radarModeTag = document.getElementById("radarModeTag");
 
-        document.querySelectorAll(".release-card").forEach((c) => c.classList.remove("recommended"));
+        document.querySelectorAll(".zip-card").forEach((c) => c.classList.remove("recommended"));
         verdictBox.classList.remove("warn");
 
         let osKind = "other";
-        let osText = "Other System";
-        let archText = /Win64|x64|WOW64|x86_64/i.test(ua + " " + plat) ? "x86_64 (64-bit)" : "x86 / Mobile";
+        let osText = "OTHER SYSTEM";
+        let archText = /Win64|x64|WOW64|x86_64/i.test(ua + " " + plat) ? "X86_64 (64-BIT)" : "X86 / MOBILE";
 
         if (mode === "auto") {
-          radarModeTag.textContent = "Auto";
+          radarModeTag.textContent = "AUTO";
           const isLinux = /Linux/i.test(ua) || /Linux/i.test(plat);
           const isAndroid =
             /Android/i.test(ua) ||
@@ -1534,87 +1466,87 @@
 
           if (isAndroid) {
             osKind = "android";
-            osText = "Android (Linux Mobile)";
-            archText = /x86/i.test(plat + " " + ua) ? "Linux x86 Mobile" : "ARM Mobile";
+            osText = "ANDROID (LINUX MOBILE)";
+            archText = /x86/i.test(plat + " " + ua) ? "LINUX X86 MOBILE" : "ARM MOBILE";
           } else if (isWin) {
             if (/Windows NT 10\.0/i.test(ua)) {
               osKind = "modern";
-              osText = "Windows 10 / 11";
+              osText = "WINDOWS 10 / 11";
             } else if (/Windows NT 6\.1/i.test(ua)) {
               osKind = "legacy";
-              osText = "Windows 7";
+              osText = "WINDOWS 7";
             } else {
               osKind = "other";
-              if (/Windows NT 6\.3/i.test(ua)) osText = "Windows 8.1";
-              else if (/Windows NT 6\.2/i.test(ua)) osText = "Windows 8";
-              else if (/Windows NT 6\.0/i.test(ua)) osText = "Windows Vista";
-              else if (/Windows NT 5\.1|Windows XP/i.test(ua)) osText = "Windows XP";
-              else osText = "Other Windows";
+              if (/Windows NT 6\.3/i.test(ua)) osText = "WINDOWS 8.1";
+              else if (/Windows NT 6\.2/i.test(ua)) osText = "WINDOWS 8";
+              else if (/Windows NT 6\.0/i.test(ua)) osText = "WINDOWS VISTA";
+              else if (/Windows NT 5\.1|Windows XP/i.test(ua)) osText = "WINDOWS XP";
+              else osText = "OTHER WINDOWS";
             }
           } else {
             osKind = "other";
-            if (/Mac/i.test(ua)) osText = "macOS";
-            else if (isLinux) osText = "Linux Desktop";
-            else if (/iPhone|iPad|iPod/i.test(ua)) osText = "iOS";
+            if (/Mac/i.test(ua)) osText = "MACOS";
+            else if (isLinux) osText = "LINUX DESKTOP";
+            else if (/iPhone|iPad|iPod/i.test(ua)) osText = "IOS";
           }
         } else {
-          radarModeTag.textContent = "Preview";
+          radarModeTag.textContent = "PREVIEW";
           if (mode === "win11") {
             osKind = "modern";
-            osText = "Windows 10 / 11";
-            archText = "x86_64 (64-bit)";
+            osText = "WINDOWS 10 / 11";
+            archText = "X86_64 (64-BIT)";
           } else if (mode === "win7") {
             osKind = "legacy";
-            osText = "Windows 7";
-            archText = "x86 (32-bit)";
+            osText = "WINDOWS 7";
+            archText = "X86 (32-BIT)";
           } else if (mode === "otherwin") {
             osKind = "other";
-            osText = "Windows 8.1 / XP";
-            archText = "x86 / x64";
+            osText = "WINDOWS 8.1 / XP";
+            archText = "X86 / X64";
           } else if (mode === "android") {
             osKind = "android";
-            osText = "Linux x86 Mobile (Android)";
-            archText = "Linux x86 Mobile";
+            osText = "LINUX X86 MOBILE (ANDROID)";
+            archText = "LINUX X86 MOBILE";
           }
         }
 
         if (osKind === "android") {
-          verdictTitle.textContent = "Android Ecosystem";
+          verdictTitle.textContent = "ANDROID ECOSYSTEM";
           verdictMsg.textContent = "Currently not available for Android. If it comes to Android, it will arrive on this exact website. Keep waiting.";
           verdictBox.classList.add("warn");
         } else if (osKind === "modern") {
-          verdictTitle.textContent = "Match: Modern PC";
+          verdictTitle.textContent = "MATCH: MODERN PC";
           verdictMsg.textContent = "Modern PC edition is recommended for Windows 10 and Windows 11.";
           document.getElementById("card-mod-std").classList.add("recommended");
         } else if (osKind === "legacy") {
-          verdictTitle.textContent = "Match: Legacy Edition";
+          verdictTitle.textContent = "MATCH: LEGACY EDITION";
           verdictMsg.textContent = "Legacy edition is recommended for Windows 7.";
           document.getElementById("card-leg-std").classList.add("recommended");
         } else {
-          verdictTitle.textContent = "Ecosystem Notice";
+          verdictTitle.textContent = "ECOSYSTEM NOTICE";
           verdictMsg.textContent = "Not recommended for this ecosystem. Kindly switch your system to Windows 7, Windows 10, or Windows 11. Coming soon for your ecosystem. If you can wait, you can wait. Coming soon for your system.";
           verdictBox.classList.add("warn");
         }
 
         document.getElementById("osVal").textContent = osText;
         document.getElementById("archVal").textContent = archText;
-        document.getElementById("coresVal").textContent = cores + " Threads";
+        document.getElementById("coresVal").textContent = cores + " THREADS";
       }
 
       runSystemRadar("auto");
 
-      document.querySelectorAll(".os-chip").forEach((chip) => {
+      document.querySelectorAll(".os-btn").forEach((chip) => {
         chip.addEventListener("click", () => {
           playClickSfx(620, 0.03);
-          document.querySelectorAll(".os-chip").forEach((c) => c.classList.remove("active"));
+          document.querySelectorAll(".os-btn").forEach((c) => c.classList.remove("active"));
           chip.classList.add("active");
           runSystemRadar(chip.getAttribute("data-sim"));
         });
       });
 
       /* Filter Buttons */
-      const filterBtns = document.querySelectorAll(".seg-btn[data-filter]");
-      const cards = document.querySelectorAll(".release-card");
+      const filterBtns = document.querySelectorAll(".filter-pill[data-filter]");
+      const cards = document.querySelectorAll(".zip-card");
 
       filterBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -1629,10 +1561,10 @@
         });
       });
 
-      document.querySelectorAll(".download-cta").forEach((link) => {
+      document.querySelectorAll(".cta-btn").forEach((link) => {
         link.addEventListener("click", () => {
           playClickSfx(320, 0.055);
-          notify(`Downloading archive: ${link.getAttribute("href")}`);
+          notify(`DOWNLOADING ARCHIVE: ${link.getAttribute("href")}`);
         });
       });
     })();
